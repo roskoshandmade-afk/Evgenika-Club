@@ -3,8 +3,6 @@ import {
   Wine,
   Sparkles,
   Users,
-  Calendar,
-  Award,
   CheckCircle,
   ChevronDown,
   ChevronUp,
@@ -13,71 +11,251 @@ import {
   Send,
   Clock,
   ShieldCheck,
-  HelpCircle,
   ArrowRight,
   Menu,
   X,
   PhoneCall,
-  Flame,
   Star,
   CheckSquare,
   FileText,
-  Printer
+  Printer,
+  MapPin,
+  Minus,
+  Plus,
+  Building2,
+  Utensils,
+  Home
 } from 'lucide-react';
 
 // --- Contact Constants ---
-const CONTACT_TELEGRAM = 'https://t.me/eugenica_club';
-const CONTACT_MAX = 'https://max.ru/eugenica_club';
+const CONTACT_TELEGRAM_HANDLE = '@kulikovaevm';
+const CONTACT_TELEGRAM_URL = 'https://t.me/kulikovaevm';
+const CONTACT_PHONE_DISPLAY = '+7 930 815 42 30';
+const CONTACT_PHONE_HREF = 'tel:+79308154230';
+const CONTACT_MAX_URL = 'https://max.ru/';
 
-// --- Asset Constants (Natural Candid Slavic/Russian Everyday Moments) ---
+// --- Asset Constants ---
 const LOGO_GLASSES_SRC = '/src/assets/images/logo_two_wine_glasses_1795615021848.jpg';
 const HERO_IMAGE_SRC = '/src/assets/images/hero_candid_slavic_gathering_1795618221935.jpg';
 
 const CARD_WINE_CASINO_SRC = '/src/assets/images/card_slavic_casino_1795618217600.jpg';
-const CARD_WINE_QUIZ_SRC = '/src/assets/images/card_slavic_quiz_1795618217244.jpg';
+const CARD_WINE_TASTING_SRC = '/src/assets/images/hero_candid_wine_gathering_1795613860686.jpg';
 const CARD_BLIND_TASTING_SRC = '/src/assets/images/candid_blind_tasting_1795613860333.jpg';
-const CARD_WINE_MAFIA_SRC = '/src/assets/images/card_slavic_mafia_1795618221220.jpg';
-const CARD_SABRAGEMENT_SRC = '/src/assets/images/card_slavic_sabragement_1795618218141.jpg';
-const CARD_SOMMELIER_BUFFET_SRC = '/src/assets/images/card_slavic_sommelier_1795618224355.jpg';
+const CARD_CEREMONY_SOMMELIER_SRC = '/src/assets/images/card_slavic_sommelier_1795618224355.jpg';
 
-// --- Booking Message Types & Builder ---
+// --- Programs Catalog (Exact 4 Programs & Pricing) ---
+export type ProgramId = 'wine-casino' | 'wine-tasting' | 'blind-tasting' | 'wine-ceremony';
+
+export interface ProgramItem {
+  id: ProgramId;
+  name: string;
+  pricePerGuest: number;
+  tag: string;
+  image: string;
+  seoSubtitle: string;
+  description: string;
+  highlights: string[];
+  duration: string;
+  guestsHint: string;
+}
+
+const PROGRAMS: ProgramItem[] = [
+  {
+    id: 'wine-casino',
+    name: 'Винное казино',
+    pricePerGuest: 3000,
+    tag: 'Хит мероприятий',
+    image: CARD_WINE_CASINO_SRC,
+    seoSubtitle: 'Винное казино в Крыму: Симферополь, Ялта, Севастополь',
+    description:
+      'Азартная игра на фирменном сукне со ставками на сорт винограда, страну, крепость и год урожая. Идеальные развлечения на корпоратив для взрослых 18+ в Крыму, новогодний вечер или необычный день рождения.',
+    highlights: [
+      'Бутылки скрыты в непрозрачных чехлах — правила объясняются за 3 минуты',
+      'Фирменное игровое сукно, фишки, карточки ставок и харизматичный сомелье-крупье',
+      'Увлекает и новичков, и ценителей вина — динамичный финал с награждением победителя'
+    ],
+    duration: '1,5–2 часа',
+    guestsHint: 'от 6 до 40+ гостей'
+  },
+  {
+    id: 'wine-tasting',
+    name: 'Винная дегустация',
+    pricePerGuest: 2500,
+    tag: 'Авторский сет',
+    image: CARD_WINE_TASTING_SRC,
+    seoSubtitle: 'Выездная дегустация вин: Крым, Ялта, Симферополь, Севастополь',
+    description:
+      'Выездная дегустация вин на вашей площадке с подобранной винной картой, правильной подачей и живыми историями о винодельнях. Формат для тёплого камерного вечера, делового ужина или праздника в кругу близких.',
+    highlights: [
+      'Авторская подборка вин под вкус компании и меню вашего вечера',
+      'Профессиональные бокалы, температура подачи и рекомендации по гастропарам',
+      'Лёгкая, живая беседа с сомелье без снобизма и сложных терминов'
+    ],
+    duration: '1,5–2 часа',
+    guestsHint: 'от 4 до 35 гостей'
+  },
+  {
+    id: 'blind-tasting',
+    name: 'Слепая дегустация',
+    pricePerGuest: 2500,
+    tag: 'Классика сомелье',
+    image: CARD_BLIND_TASTING_SRC,
+    seoSubtitle: 'Слепая дегустация вин на мероприятие',
+    description:
+      'Слепая дегустация вин на мероприятие для тех, кто хочет открыть свои рецепторы без подсказок этикетки. Гости исследуют цвет, аромат и послевкусие, сравнивая стили и терруары Старого и Нового Света.',
+    highlights: [
+      'Закрытая подача вин в чехлах и дегустационные листы для каждого участника',
+      'Пошаговая техника органолептики: цвет, первый и второй нос, баланс вкуса',
+      'Интеллигентный соревновательный элемент для корпоратива, юбилея или встречи друзей'
+    ],
+    duration: '1,5–2 часа',
+    guestsHint: 'от 6 до 30 гостей'
+  },
+  {
+    id: 'wine-ceremony',
+    name: 'Винная церемония / Выездной сомелье',
+    pricePerGuest: 2500,
+    tag: 'Торжественный формат',
+    image: CARD_CEREMONY_SOMMELIER_SRC,
+    seoSubtitle: 'Винная церемония на праздник, свадьбу, девичник или юбилей',
+    description:
+      'Винная церемония на праздник, свадьбу, девичник или юбилей и работа выездного сомелье на корпоратив, день рождения или фуршет. Эстетичная подача, welcome-зона и персональное сопровождение гостей.',
+    highlights: [
+      'Выездной сомелье на корпоратив, день рождения, свадьбу, девичник или юбилей',
+      'Красивое открытие вин, сопровождение welcome-зоны и подбор сочетаний к блюдам',
+      'Безупречный сервис, эстетика бокалов и лёгкое общение с каждым гостем'
+    ],
+    duration: '1,5–3 часа',
+    guestsHint: 'любой формат события'
+  }
+];
+
+// --- FAQ Data (Synced 1:1 with FAQPage JSON-LD in index.html) ---
+const FAQ_ITEMS = [
+  {
+    question: 'Нужно ли гостям разбираться в вине для винного казино или слепой дегустации?',
+    answer:
+      'Совсем нет! Винное казино и слепая дегустация вин на мероприятие созданы так, чтобы увлекать и новичков, и ценителей. Правила объясняются за 3 минуты, а ведущий-сомелье деликатно ведёт гостей с понятными подсказками и без сложных терминов.'
+  },
+  {
+    question: 'Где проводится выездная дегустация вин и винное казино в Крыму?',
+    answer:
+      'Мы проводим выездную дегустацию вин и винное казино по всему Крыму: в Симферополе, Ялте, Севастополе и на Южном берегу Крыма. Программа легко организуется в ресторане, офисе, лофте, загородном доме, на вилле или на открытой террасе. Услуга «С выездом» оплачивается по договорённости в зависимости от локации.'
+  },
+  {
+    question: 'Как проходит слепая дегустация вин на мероприятие и чем она отличается от винного казино?',
+    answer:
+      'На слепой дегустации вин бутылки скрыты в непрозрачных чехлах, и гости вместе с сомелье исследуют цвет, аромат и вкус, угадывая сорт винограда, регион и стиль вина в камерном темпе. В винном казино добавляется азарт игры на сукне: участники делают ставки фишками и соревнуются за звание лучшего дегустатора вечера.'
+  },
+  {
+    question: 'Сколько стоит выездной сомелье на корпоратив, день рождения или праздник?',
+    answer:
+      'Стоимость зависит от выбранной программы и числа участников: «Винное казино» — 3 000 ₽ за гостя, «Винная дегустация», «Слепая дегустация» и «Винная церемония / Выездной сомелье» — 2 500 ₽ за гостя. Вы можете указать точное количество гостей в калькуляторе на сайте; выезд за пределы базовой локации оплачивается по договорённости.'
+  },
+  {
+    question: 'Подходит ли винная церемония на праздник, свадьбу, девичник или юбилей?',
+    answer:
+      'Да, винная церемония на праздник, свадьбу, девичник или юбилей — один из самых красивых форматов для welcome-зоны и торжественного начала вечера. Выездной сомелье сопровождает подачу игристых и тихих вин, рассказывает истории напитков, подбирает гастрономические пары и создаёт элегантную атмосферу для гостей 18+.'
+  },
+  {
+    question:
+      'Можно ли заказать интерактив на новогодний корпоратив в ресторане или офисе и другие развлечения для взрослых 18+ в Крыму?',
+    answer:
+      'Конечно! Мы привозим всё необходимое для интерактива на новогодний корпоратив в ресторане или офисе: игровое сукно, фишки, слепые чехлы, профессиональные бокалы и продуманную винную карту. Это интеллигентные развлечения на корпоратив для взрослых 18+ в Крыму, которые одинаково вовлекают и небольшую команду, и крупный коллектив.'
+  },
+  {
+    question: 'Как организовать необычный день рождения в Крыму — в Ялте, Севастополе или Симферополе?',
+    answer:
+      'Чтобы провести необычный день рождения в Крыму, Ялте, Севастополе или Симферополе, достаточно выбрать любимый формат — винное казино, винную или слепую дегустацию либо работу выездного сомелье — и площадку. Мы адаптируем сценарий и подборку вин под вкусы именинника и сделаем игру главным событием вечера.'
+  },
+  {
+    question: 'Сколько длится программа и как забронировать дату?',
+    answer:
+      'Стандартная программа длится от 1,5 до 2 часов и гибко встраивается в тайминг банкета, фуршета или корпоратива. Для бронирования выберите программу и число гостей в калькуляторе, скопируйте готовый запрос и отправьте его в Telegram @kulikovaevm, в MAX или по телефону +7 930 815 42 30.'
+  }
+];
+
+// --- Booking Message Types & Helpers ---
 type EventDraft = {
-  format: string;
+  programId: ProgramId;
   occasion: string;
-  guests: string;
+  guests: number;
+  withTravel: boolean;
   date: string;
   location: string;
 };
 
+const STORAGE_KEY = 'evgenika_calc_draft_v5';
+
 const DEFAULT_DRAFT: EventDraft = {
-  format: 'Винное казино (Хит)',
+  programId: 'wine-casino',
   occasion: 'Корпоратив / Тимбилдинг',
-  guests: '6–10 гостей (камерный формат)',
+  guests: 10,
+  withTravel: true,
   date: '',
-  location: '',
+  location: ''
 };
 
+function getProgramById(programId: ProgramId): ProgramItem {
+  return PROGRAMS.find((p) => p.id === programId) || PROGRAMS[0];
+}
+
+function formatRub(amount: number): string {
+  return `${amount.toLocaleString('ru-RU')} ₽`;
+}
+
+function loadSavedDraft(): EventDraft {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return DEFAULT_DRAFT;
+    const parsed = JSON.parse(raw);
+    const validProgramIds: ProgramId[] = ['wine-casino', 'wine-tasting', 'blind-tasting', 'wine-ceremony'];
+    const programId: ProgramId = validProgramIds.includes(parsed.programId)
+      ? parsed.programId
+      : DEFAULT_DRAFT.programId;
+    const parsedGuests = Number(parsed.guests);
+    const guests = Number.isFinite(parsedGuests) && parsedGuests >= 1 ? Math.min(300, Math.round(parsedGuests)) : DEFAULT_DRAFT.guests;
+
+    return {
+      programId,
+      occasion: typeof parsed.occasion === 'string' && parsed.occasion ? parsed.occasion : DEFAULT_DRAFT.occasion,
+      guests,
+      withTravel: typeof parsed.withTravel === 'boolean' ? parsed.withTravel : DEFAULT_DRAFT.withTravel,
+      date: typeof parsed.date === 'string' ? parsed.date : '',
+      location: typeof parsed.location === 'string' ? parsed.location : ''
+    };
+  } catch {
+    return DEFAULT_DRAFT;
+  }
+}
+
 export function buildBookingMessage(draft: EventDraft): string {
-  const cleanGuests = draft.guests.replace(/\s*\(.*?\)/g, '').trim();
+  const program = getProgramById(draft.programId);
+  const safeGuests = Math.max(1, draft.guests || 1);
+  const estimatedTotal = safeGuests * program.pricePerGuest;
   const cleanDate = draft.date ? draft.date : 'уточняется';
-  const cleanLocation = draft.location.trim() ? draft.location.trim() : 'уточняется';
+  const cleanLocation = draft.location.trim() ? draft.location.trim() : 'Крым (уточняется)';
+  const travelLine = draft.withTravel
+    ? 'С выездом (Выезд оплачивается по договорённости)'
+    : 'Без выезда / уточнить площадку';
 
   return [
     'Здравствуйте! Хочу забронировать вечер в Evgenika Club:',
-    `• Формат: ${draft.format}`,
+    `• Программа: ${program.name} (${formatRub(program.pricePerGuest)} / гость)`,
     `• Повод: ${draft.occasion}`,
-    `• Количество гостей: ${cleanGuests}`,
+    `• Количество гостей: ${safeGuests}`,
+    `• Предварительная стоимость программы: ${formatRub(estimatedTotal)}`,
+    `• Логистика: ${travelLine}`,
     `• Желаемая дата: ${cleanDate}`,
-    `• Город / Локация: ${cleanLocation}`,
+    `• Город / Площадка: ${cleanLocation}`,
     '',
-    'Жду расчёт сметы и подробности!',
+    'Жду подтверждения даты и подробности!'
   ].join('\n');
 }
 
 export default function App() {
-  const [currentHash, setCurrentHash] = useState<string>(window.location.hash || '#/');
+  const [draft, setDraft] = useState<EventDraft>(loadSavedDraft);
   const [proposalModalOpen, setProposalModalOpen] = useState(false);
-  const [proposalDraft, setProposalDraft] = useState<EventDraft>(DEFAULT_DRAFT);
   const [ageVerified, setAgeVerified] = useState<boolean>(() => {
     try {
       return localStorage.getItem('eugenica_age_verified_v1') === 'true';
@@ -86,6 +264,27 @@ export default function App() {
     }
   });
   const [under18Blocked, setUnder18Blocked] = useState(false);
+
+  // Persist calculator draft to localStorage
+  useEffect(() => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
+    } catch {
+      // ignore storage errors
+    }
+  }, [draft]);
+
+  // Support legacy #/formats link gracefully by scrolling to programs section
+  useEffect(() => {
+    const handleHash = () => {
+      if (window.location.hash.startsWith('#/formats')) {
+        document.getElementById('programs-section')?.scrollIntoView({ behavior: 'smooth' });
+      }
+    };
+    handleHash();
+    window.addEventListener('hashchange', handleHash);
+    return () => window.removeEventListener('hashchange', handleHash);
+  }, []);
 
   const handleVerifyAge = () => {
     try {
@@ -97,47 +296,249 @@ export default function App() {
     setUnder18Blocked(false);
   };
 
-  const handleUnder18 = () => {
-    setUnder18Blocked(true);
+  const handleSelectProgram = (programId: ProgramId) => {
+    setDraft((prev) => ({ ...prev, programId }));
+    document.getElementById('calculator-section')?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  // Listen to hash changes for hash routing
-  useEffect(() => {
-    const handleHashChange = () => {
-      setCurrentHash(window.location.hash || '#/');
-      window.scrollTo(0, 0);
-    };
-    window.addEventListener('hashchange', handleHashChange);
-    return () => window.removeEventListener('hashchange', handleHashChange);
-  }, []);
-
-  const navigateTo = (hash: string) => {
-    window.location.hash = hash;
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
-
-  const openProposal = (draft: EventDraft) => {
-    setProposalDraft(draft);
-    setProposalModalOpen(true);
-  };
-
-  // Determine active page
-  const isFormatsPage = currentHash.startsWith('#/formats');
 
   return (
     <div className="min-h-screen flex flex-col wine-club-canvas text-[#1E1B18] antialiased selection:bg-[#6B1D2F] selection:text-[#FAF6F0]">
-      {!ageVerified && <AgeVerificationModal onVerify={handleVerifyAge} onUnder18={handleUnder18} />}
+      {!ageVerified && (
+        <AgeVerificationModal onVerify={handleVerifyAge} onUnder18={() => setUnder18Blocked(true)} />
+      )}
       {under18Blocked && <Under18Modal onBack={() => setUnder18Blocked(false)} />}
 
-      <StickyHeader currentHash={currentHash} onNavigate={navigateTo} onOpenProposal={() => openProposal(proposalDraft)} />
-      
+      <StickyHeader
+        onScrollTo={scrollToSection}
+        onOpenProposal={() => setProposalModalOpen(true)}
+      />
+
       <main className="flex-grow">
-        {isFormatsPage ? <FormatsPage onNavigate={navigateTo} /> : <HomePage onNavigate={navigateTo} onOpenProposal={openProposal} />}
+        <div className="flex flex-col gap-20 pb-24">
+          {/* 1. Hero Section */}
+          <section
+            id="top"
+            className="relative px-4 sm:px-8 pt-10 sm:pt-16 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center"
+          >
+            <div className="lg:col-span-7 flex flex-col gap-6">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#B8925A]/15 text-[#6B1D2F] text-xs font-semibold tracking-wide w-fit border border-[#B8925A]/30">
+                <Sparkles className="w-3.5 h-3.5 text-[#B8925A]" />
+                <span>Выездной винный клуб в Крыму • 18+</span>
+              </div>
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1E1B18] leading-[1.15]">
+                Винное казино, выездная дегустация вин и выездной сомелье в Крыму
+              </h1>
+              <p className="text-base sm:text-lg text-[#1E1B18]/85 max-w-2xl leading-relaxed font-normal">
+                Проводим винное казино, слепую дегустацию вин и винные церемонии в Симферополе, Ялте, Севастополе и по всему Крыму. Разбираться в вине не нужно — всё проходит легко, азартно и со вкусом в ресторане, офисе или на вашей площадке.
+              </p>
+              <div className="flex flex-wrap items-center gap-4 pt-2">
+                <button
+                  onClick={() => scrollToSection('calculator-section')}
+                  className="px-7 py-3.5 rounded-full bg-[#6B1D2F] text-[#FAF6F0] text-sm font-semibold hover:bg-[#4A1220] transition-all shadow-md hover:shadow-lg flex items-center gap-2 group"
+                >
+                  <span>Рассчитать стоимость вечера</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </button>
+                <button
+                  onClick={() => scrollToSection('programs-section')}
+                  className="px-7 py-3.5 rounded-full border border-[#6B1D2F]/30 text-[#6B1D2F] text-sm font-semibold hover:bg-[#6B1D2F]/8 transition-all bg-[#F3ECE1]"
+                >
+                  Смотреть 4 программы
+                </button>
+              </div>
+              <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#6B1D2F]/15 text-xs sm:text-sm text-[#1E1B18]/75">
+                <div>
+                  <span className="block font-serif text-xl sm:text-2xl font-bold text-[#6B1D2F]">от 2 500 ₽</span>
+                  <span>За гостя под ключ</span>
+                </div>
+                <div>
+                  <span className="block font-serif text-xl sm:text-2xl font-bold text-[#6B1D2F]">100+</span>
+                  <span>Проведённых событий</span>
+                </div>
+                <div>
+                  <span className="block font-serif text-xl sm:text-2xl font-bold text-[#6B1D2F]">1,5–2 ч</span>
+                  <span>Длительность вечера</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5 relative">
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-[#6B1D2F]/20 bg-[#F3ECE1] aspect-[4/3] group">
+                <SafeImage
+                  src={HERO_IMAGE_SRC}
+                  alt="Винное казино и выездная дегустация вин в Крыму с Evgenika Club"
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  title="Evgenika Club — Винное казино и дегустации в Крыму"
+                  priority={true}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent flex items-end p-6 pointer-events-none">
+                  <span className="text-[#FAF6F0] text-sm font-medium tracking-wide">
+                    Симферополь • Ялта • Севастополь — выезд на любую площадку
+                  </span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 2. Four Core Programs Section */}
+          <section id="programs-section" className="max-w-7xl mx-auto px-4 sm:px-8 w-full flex flex-col gap-12 scroll-mt-24">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+              <div className="max-w-3xl">
+                <span className="text-xs uppercase tracking-widest text-[#B8925A] font-semibold">
+                  Программы и цены
+                </span>
+                <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1B18] mt-2">
+                  Винное казино, выездная и слепая дегустация вин, выездной сомелье
+                </h2>
+                <p className="text-sm sm:text-base text-[#1E1B18]/75 mt-2">
+                  Четыре продуманных формата под любой повод: от азартного винного казино до торжественной винной церемонии. Прозрачная стоимость за гостя, выезд оплачивается по договорённости.
+                </p>
+              </div>
+              <button
+                onClick={() => scrollToSection('calculator-section')}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-[#6B1D2F] hover:text-[#4A1220] transition-colors group shrink-0"
+              >
+                <span>Посчитать бюджет в калькуляторе</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {PROGRAMS.map((program) => (
+                <ProgramCard
+                  key={program.id}
+                  program={program}
+                  isSelected={draft.programId === program.id}
+                  onSelect={() => handleSelectProgram(program.id)}
+                />
+              ))}
+            </div>
+          </section>
+
+          {/* 3. Occasions & Venues Strip in Merlot-Espresso (#221418) */}
+          <section
+            id="occasions-section"
+            className="bg-[#221418] text-[#FAF6F0] py-16 sm:py-20 px-4 sm:px-8 border-y border-[#B8925A]/20 scroll-mt-20"
+          >
+            <div className="max-w-7xl mx-auto flex flex-col gap-12">
+              <div className="text-center max-w-3xl mx-auto">
+                <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">
+                  Поводы и форматы 18+
+                </span>
+                <h2 className="font-serif text-2xl sm:text-4xl font-bold mt-2 text-[#FAF6F0]">
+                  Развлечения на корпоратив для взрослых 18+ в Крыму, необычный день рождения и праздники
+                </h2>
+                <p className="text-sm sm:text-base text-[#FAF6F0]/80 mt-3 leading-relaxed">
+                  Адаптируем винную карту, темп игры и сценарий под масштаб вашего события — от камерного ужина до большого корпоративного банкета.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <OccasionCard
+                  title="Интерактив на новогодний корпоратив в ресторане или офисе"
+                  desc="Привезём игровое сукно, бокалы и подборку вин прямо в офис или банкетный зал. Идеальные развлечения на корпоратив для взрослых 18+ в Крыму."
+                  icon={<Users className="w-6 h-6 text-[#D4B07A]" />}
+                />
+                <OccasionCard
+                  title="Необычный день рождения в Крыму: Ялта, Севастополь, Симферополь"
+                  desc="Запоминающийся праздник с винным казино или слепой дегустацией. Выездной сомелье на день рождения подберёт вина по вкусу именинника."
+                  icon={<Sparkles className="w-6 h-6 text-[#D4B07A]" />}
+                />
+                <OccasionCard
+                  title="Винная церемония на праздник, свадьбу, девичник или юбилей"
+                  desc="Элегантная welcome-зона, эффектная подача игристых и тихих вин и деликатное сопровождение гостей на свадьбе, девичнике или юбилее."
+                  icon={<Wine className="w-6 h-6 text-[#D4B07A]" />}
+                />
+                <OccasionCard
+                  title="Выездной сомелье на корпоратив и камерный ужин"
+                  desc="Деловые встречи, клиентские вечера и частные дегустации для узкого круга. Интеллигентный досуг, который сближает гостей с первых минут."
+                  icon={<Star className="w-6 h-6 text-[#D4B07A]" />}
+                />
+              </div>
+
+              {/* Venues & Geography Sub-block */}
+              <div className="rounded-3xl bg-[#2C1A20] border border-[#B8925A]/30 p-6 sm:p-8 flex flex-col gap-6">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#B8925A]/20 pb-5">
+                  <div>
+                    <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">
+                      География и площадки
+                    </span>
+                    <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FAF6F0] mt-1">
+                      Выездная дегустация вин: Крым, Симферополь, Ялта, Севастополь
+                    </h3>
+                  </div>
+                  <div className="inline-flex items-center gap-2 text-xs font-medium text-[#D4B07A] bg-[#221418] px-4 py-2 rounded-full border border-[#B8925A]/30 w-fit">
+                    <MapPin className="w-4 h-4 shrink-0" />
+                    <span>Выезд оплачивается по договорённости</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-[#FAF6F0]/80">
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#FAF6F0]/10 flex items-center justify-center shrink-0">
+                      <Utensils className="w-5 h-5 text-[#D4B07A]" />
+                    </div>
+                    <div>
+                      <h4 className="font-serif text-base font-bold text-[#FAF6F0]">В ресторане или банкетном зале</h4>
+                      <p className="mt-1 leading-relaxed">
+                        Органично встраиваем винное казино или слепую дегустацию в программу банкета, новогоднего корпоратива или юбилея.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#FAF6F0]/10 flex items-center justify-center shrink-0">
+                      <Building2 className="w-5 h-5 text-[#D4B07A]" />
+                    </div>
+                    <div>
+                      <h4 className="font-serif text-base font-bold text-[#FAF6F0]">В офисе или переговорной</h4>
+                      <p className="mt-1 leading-relaxed">
+                        Превращаем офисное пространство в уютный дегустационный зал — привозим бокалы, реквизит и берём логистику на себя.
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-start gap-3">
+                    <div className="w-10 h-10 rounded-xl bg-[#FAF6F0]/10 flex items-center justify-center shrink-0">
+                      <Home className="w-5 h-5 text-[#D4B07A]" />
+                    </div>
+                    <div>
+                      <h4 className="font-serif text-base font-bold text-[#FAF6F0]">На вилле, в лофте или за городом</h4>
+                      <p className="mt-1 leading-relaxed">
+                        Выезжаем в Ялту, Севастополь, Симферополь и на ЮБК для камерных праздников, свадебных ужинов и дней рождения.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* 4. Interactive Event Cost & Brief Calculator */}
+          <section id="calculator-section" className="max-w-5xl mx-auto px-4 sm:px-8 w-full scroll-mt-24">
+            <CalculatorWidget
+              draft={draft}
+              onChangeDraft={setDraft}
+              onOpenProposal={() => setProposalModalOpen(true)}
+            />
+          </section>
+
+          {/* 5. What Is Included */}
+          <ProgramIncludedSection />
+
+          {/* 6. Expanded SEO FAQ Section (Synced with FAQPage JSON-LD) */}
+          <FaqSection />
+        </div>
       </main>
 
-      <Footer />
+      <Footer onScrollTo={scrollToSection} />
 
       {proposalModalOpen && (
-        <ProposalModal draft={proposalDraft} onClose={() => setProposalModalOpen(false)} />
+        <ProposalModal draft={draft} onClose={() => setProposalModalOpen(false)} />
       )}
     </div>
   );
@@ -155,7 +556,7 @@ function AgeVerificationModal({ onVerify, onUnder18 }: { onVerify: () => void; o
           <span className="text-xs uppercase tracking-widest text-[#B8925A] font-bold">Контроль возраста 18+</span>
           <p className="font-serif text-2xl sm:text-3xl font-bold text-[#1E1B18]">Вам уже исполнилось 18 лет?</p>
           <p className="text-xs sm:text-sm text-[#1E1B18]/75 leading-relaxed mt-1">
-            Материалы сайта содержат информацию о дегустациях, винных играх и мероприятиях для совершеннолетних. Дистанционная продажа алкоголя не ведется.
+            Материалы сайта содержат информацию о дегустациях, винных играх и мероприятиях для совершеннолетних. Дистанционная продажа алкоголя не ведётся.
           </p>
         </div>
         <div className="flex flex-col sm:flex-row gap-3 pt-2">
@@ -199,13 +600,27 @@ function Under18Modal({ onBack }: { onBack: () => void }) {
   );
 }
 
-// --- Image with Soft Parchment Fallback (Zero Broken Images, Zero Pure White) ---
-function SafeImage({ src, alt, className, title, priority = false }: { src: string; alt: string; className?: string; title: string; priority?: boolean }) {
+// --- Image with Soft Parchment Fallback ---
+function SafeImage({
+  src,
+  alt,
+  className,
+  title,
+  priority = false
+}: {
+  src: string;
+  alt: string;
+  className?: string;
+  title: string;
+  priority?: boolean;
+}) {
   const [hasError, setHasError] = useState(false);
 
   if (hasError) {
     return (
-      <div className={`w-full h-full bg-[#F3ECE1] border-2 border-[#6B1D2F]/30 flex flex-col items-center justify-center p-6 text-center ${className || ''}`}>
+      <div
+        className={`w-full h-full bg-[#F3ECE1] border-2 border-[#6B1D2F]/30 flex flex-col items-center justify-center p-6 text-center ${className || ''}`}
+      >
         <div className="w-12 h-12 rounded-full bg-[#6B1D2F]/10 flex items-center justify-center mb-3">
           <Wine className="w-6 h-6 text-[#6B1D2F]" />
         </div>
@@ -233,35 +648,24 @@ function SafeImage({ src, alt, className, title, priority = false }: { src: stri
 
 // --- Sticky Header ---
 function StickyHeader({
-  currentHash,
-  onNavigate,
+  onScrollTo,
   onOpenProposal
 }: {
-  currentHash: string;
-  onNavigate: (hash: string) => void;
+  onScrollTo: (id: string) => void;
   onOpenProposal: () => void;
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const isFormats = currentHash.startsWith('#/formats');
 
-  const scrollToCalculator = () => {
+  const handleNavClick = (id: string) => {
     setMobileMenuOpen(false);
-    if (window.location.hash !== '#/') {
-      window.location.hash = '#/';
-      setTimeout(() => {
-        document.getElementById('calculator-section')?.scrollIntoView({ behavior: 'smooth' });
-      }, 100);
-    } else {
-      document.getElementById('calculator-section')?.scrollIntoView({ behavior: 'smooth' });
-    }
+    onScrollTo(id);
   };
 
   return (
-    <header className="sticky top-0 z-45 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#6B1D2F]/15 px-4 sm:px-8 py-3.5 transition-all">
+    <header className="sticky top-0 z-40 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#6B1D2F]/15 px-4 sm:px-8 py-3.5 transition-all">
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        {/* Logo & Subtitle with Properly Framed Two-Wine-Glass Emblem */}
         <button
-          onClick={() => onNavigate('#/')}
+          onClick={() => handleNavClick('top')}
           className="flex items-center gap-3 text-left group focus:outline-none"
         >
           <div className="w-11 h-11 rounded-full overflow-hidden border border-[#B8925A]/40 shrink-0 bg-[#F3ECE1] p-0.5 flex items-center justify-center shadow-sm">
@@ -278,41 +682,37 @@ function StickyHeader({
               Evgenika Club
             </span>
             <span className="block text-[10px] sm:text-[11px] tracking-wider uppercase text-[#B8925A] font-medium leading-none mt-0.5">
-              Винные игры и дегустации
+              Винное казино и дегустации • Крым
             </span>
           </div>
         </button>
 
         {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-8 text-sm font-medium text-[#1E1B18]">
+        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#1E1B18]">
           <button
-            onClick={() => onNavigate('#/')}
-            className={`transition-colors py-1 relative ${
-              !isFormats ? 'text-[#6B1D2F] font-semibold' : 'hover:text-[#6B1D2F]'
-            }`}
+            onClick={() => handleNavClick('programs-section')}
+            className="hover:text-[#6B1D2F] transition-colors py-1"
           >
-            Главная
-            {!isFormats && <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#6B1D2F] rounded-full" />}
+            Программы и цены
           </button>
           <button
-            onClick={() => onNavigate('#/formats')}
-            className={`transition-colors py-1 relative ${
-              isFormats ? 'text-[#6B1D2F] font-semibold' : 'hover:text-[#6B1D2F]'
-            }`}
+            onClick={() => handleNavClick('occasions-section')}
+            className="hover:text-[#6B1D2F] transition-colors py-1"
           >
-            Форматы и игры
-            {isFormats && <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#6B1D2F] rounded-full" />}
+            Поводы и площадки
           </button>
-          <a
-            href="#faq"
-            onClick={(e) => {
-              e.preventDefault();
-              document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="hover:text-[#6B1D2F] transition-colors"
+          <button
+            onClick={() => handleNavClick('calculator-section')}
+            className="hover:text-[#6B1D2F] transition-colors py-1"
+          >
+            Калькулятор
+          </button>
+          <button
+            onClick={() => handleNavClick('faq')}
+            className="hover:text-[#6B1D2F] transition-colors py-1"
           >
             Вопросы и ответы
-          </a>
+          </button>
         </nav>
 
         {/* CTA Buttons */}
@@ -325,7 +725,7 @@ function StickyHeader({
             <span>Коммерческое КП</span>
           </button>
           <button
-            onClick={scrollToCalculator}
+            onClick={() => handleNavClick('calculator-section')}
             className="px-5 py-2.5 rounded-full bg-[#6B1D2F] text-[#FAF6F0] text-xs sm:text-sm font-semibold hover:bg-[#4A1220] transition-all shadow-sm hover:shadow active:scale-95 whitespace-nowrap"
           >
             Рассчитать вечер
@@ -346,29 +746,26 @@ function StickyHeader({
       {mobileMenuOpen && (
         <div className="md:hidden absolute top-full left-0 w-full bg-[#FAF6F0] border-b border-[#6B1D2F]/15 px-6 py-6 shadow-lg flex flex-col gap-4 animate-fadeIn">
           <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onNavigate('#/');
-            }}
-            className={`text-left text-base font-medium py-2 ${!isFormats ? 'text-[#6B1D2F] font-bold' : 'text-[#1E1B18]'}`}
+            onClick={() => handleNavClick('programs-section')}
+            className="text-left text-base font-medium py-1.5 text-[#1E1B18]"
           >
-            Главная
+            Программы и цены
           </button>
           <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onNavigate('#/formats');
-            }}
-            className={`text-left text-base font-medium py-2 ${isFormats ? 'text-[#6B1D2F] font-bold' : 'text-[#1E1B18]'}`}
+            onClick={() => handleNavClick('occasions-section')}
+            className="text-left text-base font-medium py-1.5 text-[#1E1B18]"
           >
-            Форматы и игры
+            Поводы и площадки
           </button>
           <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              document.getElementById('faq')?.scrollIntoView({ behavior: 'smooth' });
-            }}
-            className="text-left text-base font-medium py-2 text-[#1E1B18]"
+            onClick={() => handleNavClick('calculator-section')}
+            className="text-left text-base font-medium py-1.5 text-[#1E1B18]"
+          >
+            Калькулятор вечера
+          </button>
+          <button
+            onClick={() => handleNavClick('faq')}
+            className="text-left text-base font-medium py-1.5 text-[#1E1B18]"
           >
             Вопросы и ответы
           </button>
@@ -383,7 +780,7 @@ function StickyHeader({
             <span>Коммерческое предложение (КП)</span>
           </button>
           <button
-            onClick={scrollToCalculator}
+            onClick={() => handleNavClick('calculator-section')}
             className="w-full py-3 rounded-full bg-[#6B1D2F] text-[#FAF6F0] text-sm font-semibold text-center shadow-sm"
           >
             Рассчитать вечер
@@ -394,194 +791,79 @@ function StickyHeader({
   );
 }
 
-// --- Page 1: Home ---
-function HomePage({
-  onNavigate,
-  onOpenProposal
+// --- Program Card ---
+function ProgramCard({
+  program,
+  isSelected,
+  onSelect
 }: {
-  onNavigate: (hash: string) => void;
-  onOpenProposal: (draft: EventDraft) => void;
+  program: ProgramItem;
+  isSelected: boolean;
+  onSelect: () => void;
 }) {
   return (
-    <div className="flex flex-col gap-20 pb-24">
-      {/* 1. Hero Section */}
-      <section className="relative px-4 sm:px-8 pt-12 sm:pt-20 max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-        <div className="lg:col-span-7 flex flex-col gap-6">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#B8925A]/15 text-[#6B1D2F] text-xs font-semibold tracking-wide w-fit border border-[#B8925A]/30">
-            <Sparkles className="w-3.5 h-3.5 text-[#B8925A]" />
-            <span>Эксклюзивный выездной винный клуб</span>
-          </div>
-          <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1E1B18] leading-[1.15]">
-            Винное казино, дегустации и винные игры на мероприятие
-          </h1>
-          <p className="text-base sm:text-lg text-[#1E1B18]/85 max-w-2xl leading-relaxed font-normal">
-            Не нужно разбираться в вине — всё проходит легко, азартно и со вкусом. Профессиональный сомелье, роскошный реквизит и незабываемая атмосфера для вашего события.
-          </p>
-          <div className="flex flex-wrap items-center gap-4 pt-2">
-            <a
-              href="#calculator-section"
-              className="px-7 py-3.5 rounded-full bg-[#6B1D2F] text-[#FAF6F0] text-sm font-semibold hover:bg-[#4A1220] transition-all shadow-md hover:shadow-lg flex items-center gap-2 group"
-            >
-              <span>Подобрать формат</span>
-              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-            </a>
-            <button
-              onClick={() => onNavigate('#/formats')}
-              className="px-7 py-3.5 rounded-full border border-[#6B1D2F]/30 text-[#6B1D2F] text-sm font-semibold hover:bg-[#6B1D2F]/8 transition-all bg-[#F3ECE1]"
-            >
-              Смотреть все игры
-            </button>
-          </div>
-          <div className="grid grid-cols-3 gap-6 pt-6 border-t border-[#6B1D2F]/15 text-xs sm:text-sm text-[#1E1B18]/70">
-            <div>
-              <span className="block font-serif text-xl sm:text-2xl font-bold text-[#6B1D2F]">100+</span>
-              <span>Проведенных игр</span>
-            </div>
-            <div>
-              <span className="block font-serif text-xl sm:text-2xl font-bold text-[#6B1D2F]">100%</span>
-              <span>Вовлечение гостей</span>
-            </div>
-            <div>
-              <span className="block font-serif text-xl sm:text-2xl font-bold text-[#6B1D2F]">1–3 ч</span>
-              <span>Длительность программы</span>
-            </div>
-          </div>
+    <article
+      className={`group rounded-2xl bg-[#F3ECE1] border overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col ${
+        isSelected ? 'border-[#6B1D2F] ring-1 ring-[#6B1D2F]/30' : 'border-[#6B1D2F]/15'
+      }`}
+    >
+      <div className="aspect-[16/10] overflow-hidden relative">
+        <SafeImage
+          src={program.image}
+          alt={`${program.name} — ${program.seoSubtitle}`}
+          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          title={program.name}
+        />
+        <div className="absolute top-4 left-4 bg-[#6B1D2F] text-[#FAF6F0] text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
+          {program.tag}
         </div>
-
-        <div className="lg:col-span-5 relative">
-          <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-[#6B1D2F]/20 bg-[#F3ECE1] aspect-[4/3] group">
-            <SafeImage
-              src={HERO_IMAGE_SRC}
-              alt="Теплая дружеская встреча с вином в Evgenika Club"
-              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-              title="Evgenika Club — Атмосфера вечера"
-              priority={true}
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-6 pointer-events-none">
-              <span className="text-[#FAF6F0] text-sm font-medium tracking-wide">
-                Игры, объединяющие искушенных ценителей и новичков
-              </span>
-            </div>
-          </div>
+        <div className="absolute bottom-4 right-4 bg-[#FAF6F0]/95 backdrop-blur-sm text-[#6B1D2F] border border-[#B8925A]/40 text-sm font-bold px-4 py-1.5 rounded-full shadow-md">
+          {formatRub(program.pricePerGuest)} / гость
         </div>
-      </section>
+      </div>
 
-      {/* 2. Occasions Strip in Merlot-Espresso (#221418) */}
-      <section className="bg-[#221418] text-[#FAF6F0] py-16 px-4 sm:px-8 border-y border-[#B8925A]/20">
-        <div className="max-w-7xl mx-auto flex flex-col gap-10">
-          <div className="text-center max-w-3xl mx-auto">
-            <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">Индивидуальный сценарий</span>
-            <h2 className="font-serif text-2xl sm:text-4xl font-bold mt-2 text-[#FAF6F0]">
-              Поводы для проведения: корпоратив, день рождения, девичник и камерный вечер
-            </h2>
-            <p className="text-sm sm:text-base text-[#FAF6F0]/80 mt-2">
-              Адаптируем интерактив под масштаб и атмосферу вашего мероприятия.
+      <div className="p-6 sm:p-7 flex flex-col flex-grow justify-between gap-5">
+        <div className="flex flex-col gap-3">
+          <div>
+            <h3 className="font-serif text-2xl font-bold text-[#1E1B18] group-hover:text-[#6B1D2F] transition-colors">
+              {program.name}
+            </h3>
+            <p className="text-xs font-semibold uppercase tracking-wide text-[#B8925A] mt-1">
+              {program.seoSubtitle}
             </p>
           </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <OccasionCard
-              title="Корпоратив и тимбилдинг"
-              desc="Сплачиваем команду через азарт, дегустацию и утонченное интеллектуальное соревнование."
-              icon={<Users className="w-6 h-6 text-[#D4B07A]" />}
-            />
-            <OccasionCard
-              title="День рождения"
-              desc="Яркий интерактивный центр вечера, который запомнится виновнику торжества и гостям."
-              icon={<Sparkles className="w-6 h-6 text-[#D4B07A]" />}
-            />
-            <OccasionCard
-              title="Девичник / Мальчишник"
-              desc="Стильный старт вечера в кругу близких друзей с премиальными напитками и дегустацией."
-              icon={<Wine className="w-6 h-6 text-[#D4B07A]" />}
-            />
-            <OccasionCard
-              title="Камерный ужин / Свидание"
-              desc="Изысканный интерактивный формат для узкого круга в приватной атмосфере."
-              icon={<Star className="w-6 h-6 text-[#D4B07A]" />}
-            />
-          </div>
+          <p className="text-sm text-[#1E1B18]/80 leading-relaxed">{program.description}</p>
+          <ul className="flex flex-col gap-2 pt-1">
+            {program.highlights.map((item, idx) => (
+              <li key={idx} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#1E1B18]/85">
+                <CheckCircle className="w-4 h-4 text-[#B8925A] shrink-0 mt-0.5" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
         </div>
-      </section>
 
-      {/* 3. Formats Overview Grid (6 distinct cards on soft parchment #F3ECE1) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 w-full flex flex-col gap-12">
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="max-w-2xl">
-            <span className="text-xs uppercase tracking-widest text-[#B8925A] font-semibold">Наши программы</span>
-            <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1B18] mt-2">
-              Форматы вечеров: винное казино, квиз, слепая дегустация и мафия
-            </h2>
-            <p className="text-sm sm:text-base text-[#1E1B18]/70 mt-2">
-              Каждый формат продуман до мелочей: от реквизита до работы сомелье-крупье.
-            </p>
+        <div className="pt-4 border-t border-[#6B1D2F]/15 flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-4 text-xs text-[#1E1B18]/70">
+            <span className="inline-flex items-center gap-1.5">
+              <Clock className="w-3.5 h-3.5 text-[#6B1D2F]" />
+              {program.duration}
+            </span>
+            <span className="inline-flex items-center gap-1.5">
+              <Users className="w-3.5 h-3.5 text-[#6B1D2F]" />
+              {program.guestsHint}
+            </span>
           </div>
           <button
-            onClick={() => onNavigate('#/formats')}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-[#6B1D2F] hover:text-[#4A1220] transition-colors group shrink-0"
+            onClick={onSelect}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-[#6B1D2F] text-[#FAF6F0] text-xs font-semibold hover:bg-[#4A1220] transition-colors"
           >
-            <span>Все подробности и правила игр</span>
-            <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            <span>Выбрать программу</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          <FormatOverviewCard
-            image={CARD_WINE_CASINO_SRC}
-            title="Винное казино"
-            tag="Хит мероприятий"
-            desc="Азартная игра на зеленом сукне: ставки на сорта вин, регионы и крепость по слепым дегустационным бокалам."
-            onSelect={() => onNavigate('#/formats')}
-          />
-          <FormatOverviewCard
-            image={CARD_WINE_QUIZ_SRC}
-            title="Винный квиз"
-            tag="Интеллектуальное шоу"
-            desc="Увлекательное командное состязание на эрудицию, логику и обоняние с мультимедийными вопросами."
-            onSelect={() => onNavigate('#/formats')}
-          />
-          <FormatOverviewCard
-            image={CARD_BLIND_TASTING_SRC}
-            title="Слепая дегустация вин"
-            tag="Классика сомелье"
-            desc="Углубленное погружение в органолептику: угадываем год урожая, терруар и скрытые ноты в закрытых бокалах."
-            onSelect={() => onNavigate('#/formats')}
-          />
-          <FormatOverviewCard
-            image={CARD_WINE_MAFIA_SRC}
-            title="Винная мафия"
-            tag="Детективный интерактив"
-            desc="Классическая психологическая игра в новом амплуа: среди мирных виноделов скрывается коварный сомелье-вредитель."
-            onSelect={() => onNavigate('#/formats')}
-          />
-          <FormatOverviewCard
-            image={CARD_SABRAGEMENT_SRC}
-            title="Винная церемония и сабраж"
-            tag="Шоу-элемент"
-            desc="Зрелищное открытие бутылки игристого саблей под рассказ об истории благородных шампанских домов."
-            onSelect={() => onNavigate('#/formats')}
-          />
-          <FormatOverviewCard
-            image={CARD_SOMMELIER_BUFFET_SRC}
-            title="Выездной сомелье на фуршет и ужин"
-            tag="Премиум сервис"
-            desc="Элегантное сопровождение welcome-зоны и ужина: профессиональная подача, увлекательные истории о винах и общение с гостями."
-            onSelect={() => onNavigate('#/formats')}
-          />
-        </div>
-      </section>
-
-      {/* 4. Interactive Event Brief Calculator */}
-      <section id="calculator-section" className="max-w-5xl mx-auto px-4 sm:px-8 w-full">
-        <CalculatorWidget onOpenProposal={onOpenProposal} />
-      </section>
-
-      {/* 5. How the Evening Goes & What Is Included */}
-      <ProgramIncludedSection />
-
-      {/* 6. SEO FAQ Section */}
-      <FaqSection />
-    </div>
+      </div>
+    </article>
   );
 }
 
@@ -591,76 +873,39 @@ function OccasionCard({ title, desc, icon }: { title: string; desc: string; icon
       <div className="w-12 h-12 rounded-xl bg-[#FAF6F0]/10 flex items-center justify-center">
         {icon}
       </div>
-      <h3 className="font-serif text-xl font-bold text-[#FAF6F0]">{title}</h3>
+      <h3 className="font-serif text-lg sm:text-xl font-bold text-[#FAF6F0] leading-snug">{title}</h3>
       <p className="text-sm text-[#FAF6F0]/75 leading-relaxed">{desc}</p>
     </div>
   );
 }
 
-function FormatOverviewCard({ image, title, tag, desc, onSelect }: { image: string; title: string; tag: string; desc: string; onSelect: () => void }) {
-  return (
-    <div className="group rounded-2xl bg-[#F3ECE1] border border-[#6B1D2F]/15 overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col">
-      <div className="aspect-[4/3] overflow-hidden relative">
-        <SafeImage
-          src={image}
-          alt={title}
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-          title={title}
-        />
-        <div className="absolute top-4 left-4 bg-[#6B1D2F] text-[#FAF6F0] text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
-          {tag}
-        </div>
-      </div>
-      <div className="p-6 flex flex-col flex-grow justify-between gap-4">
-        <div>
-          <h3 className="font-serif text-xl font-bold text-[#1E1B18] group-hover:text-[#6B1D2F] transition-colors">{title}</h3>
-          <p className="text-sm text-[#1E1B18]/75 mt-2 leading-relaxed">{desc}</p>
-        </div>
-        <button
-          onClick={onSelect}
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B1D2F] hover:text-[#4A1220] pt-2"
-        >
-          <span>Подробнее о правилах и тайминге</span>
-          <ArrowRight className="w-3.5 h-3.5" />
-        </button>
-      </div>
-    </div>
-  );
-}
-
-// --- Interactive Calculator Component (using EventDraft and buildBookingMessage) ---
-const STORAGE_KEY = 'eugenica_calc_brief_v4';
-
-function CalculatorWidget({ onOpenProposal }: { onOpenProposal: (draft: EventDraft) => void }) {
-  const [draft, setDraft] = useState<EventDraft>(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        return JSON.parse(saved);
-      }
-    } catch {
-      // ignore storage error
-    }
-    return DEFAULT_DRAFT;
-  });
-
+// --- Interactive Calculator Component ---
+function CalculatorWidget({
+  draft,
+  onChangeDraft,
+  onOpenProposal
+}: {
+  draft: EventDraft;
+  onChangeDraft: React.Dispatch<React.SetStateAction<EventDraft>>;
+  onOpenProposal: () => void;
+}) {
   const [copied, setCopied] = useState(false);
+  const [maxHint, setMaxHint] = useState(false);
 
-  useEffect(() => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(draft));
-    } catch {
-      // ignore storage error
-    }
-  }, [draft]);
-
+  const selectedProgram = getProgramById(draft.programId);
+  const safeGuests = Math.max(1, draft.guests || 1);
+  const estimatedTotal = safeGuests * selectedProgram.pricePerGuest;
   const summaryText = buildBookingMessage(draft);
 
   const handleCopy = () => {
-    navigator.clipboard.writeText(summaryText);
+    try {
+      navigator.clipboard.writeText(summaryText);
+    } catch {
+      // ignore clipboard errors
+    }
     setCopied(true);
     try {
-      (window as any).ym?.(114710250, 'reachGoal', 'LEAD_COPY');
+      (window as unknown as { ym?: (...args: unknown[]) => void }).ym?.(114710250, 'reachGoal', 'LEAD_COPY');
     } catch {
       // ignore
     }
@@ -669,115 +914,192 @@ function CalculatorWidget({ onOpenProposal }: { onOpenProposal: (draft: EventDra
 
   const trackTelegram = () => {
     try {
-      (window as any).ym?.(114710250, 'reachGoal', 'LEAD_TELEGRAM');
+      (window as unknown as { ym?: (...args: unknown[]) => void }).ym?.(114710250, 'reachGoal', 'LEAD_TELEGRAM');
     } catch {
       // ignore
     }
   };
 
-  const trackMax = () => {
+  const handleMaxClick = () => {
     try {
-      (window as any).ym?.(114710250, 'reachGoal', 'LEAD_MAX');
+      navigator.clipboard.writeText(summaryText);
+    } catch {
+      // ignore
+    }
+    setMaxHint(true);
+    setTimeout(() => setMaxHint(false), 4000);
+    try {
+      (window as unknown as { ym?: (...args: unknown[]) => void }).ym?.(114710250, 'reachGoal', 'LEAD_MAX');
     } catch {
       // ignore
     }
   };
 
-  const telegramUrl = `${CONTACT_TELEGRAM}?text=${encodeURIComponent(summaryText)}`;
-  const maxUrl = `${CONTACT_MAX}?text=${encodeURIComponent(summaryText)}`;
+  const handleGuestsChange = (raw: string) => {
+    if (raw === '') {
+      onChangeDraft((prev) => ({ ...prev, guests: 1 }));
+      return;
+    }
+    const parsed = parseInt(raw, 10);
+    if (!Number.isNaN(parsed)) {
+      const clamped = Math.max(1, Math.min(300, parsed));
+      onChangeDraft((prev) => ({ ...prev, guests: clamped }));
+    }
+  };
+
+  const telegramUrl = `${CONTACT_TELEGRAM_URL}?text=${encodeURIComponent(summaryText)}`;
 
   return (
     <div className="bg-[#F3ECE1] rounded-3xl border border-[#6B1D2F]/20 p-6 sm:p-10 shadow-xl flex flex-col gap-8">
       <div className="text-center max-w-2xl mx-auto">
-        <span className="text-xs uppercase tracking-widest text-[#B8925A] font-semibold">Калькулятор вечера</span>
+        <span className="text-xs uppercase tracking-widest text-[#B8925A] font-semibold">
+          Калькулятор вечера
+        </span>
         <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1E1B18] mt-2">
-          Калькулятор стоимости вечера и подбор формата
+          Рассчитайте стоимость винного казино или выездной дегустации
         </h2>
-        <p className="text-sm text-[#1E1B18]/70 mt-2">
-          Выберите параметры ниже — мы сформируем готовый запрос для быстрой консультации и бронирования.
+        <p className="text-sm text-[#1E1B18]/75 mt-2">
+          Выберите программу и точное число гостей — расчёт сохраняется автоматически, а готовый запрос можно сразу отправить в Telegram или MAX.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Format */}
+        {/* 1. Program */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
-            1. Выберите формат
+          <label htmlFor="calc-program" className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
+            1. Выберите программу
           </label>
           <select
-            value={draft.format}
-            onChange={(e) => setDraft({ ...draft, format: e.target.value })}
+            id="calc-program"
+            value={draft.programId}
+            onChange={(e) => onChangeDraft((prev) => ({ ...prev, programId: e.target.value as ProgramId }))}
             className="w-full px-4 py-3 rounded-xl border border-[#6B1D2F]/25 bg-[#ECE2D3] text-[#1E1B18] font-medium focus:outline-none focus:border-[#6B1D2F]"
           >
-            <option value="Винное казино (Хит)">Винное казино (Хит)</option>
-            <option value="Винный квиз">Винный квиз (Интеллектуальная игра)</option>
-            <option value="Слепая дегустация">Слепая дегустация (Классика)</option>
-            <option value="Винная мафия">Винная мафия (Детектив)</option>
-            <option value="Винная церемония и сабраж">Винная церемония и сабраж</option>
-            <option value="Выездной сомелье на фуршет">Выездной сомелье на фуршет</option>
+            {PROGRAMS.map((program) => (
+              <option key={program.id} value={program.id}>
+                {program.name} — {formatRub(program.pricePerGuest)} / гость
+              </option>
+            ))}
           </select>
         </div>
 
-        {/* Occasion */}
+        {/* 2. Occasion */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
+          <label htmlFor="calc-occasion" className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
             2. Повод мероприятия
           </label>
           <select
+            id="calc-occasion"
             value={draft.occasion}
-            onChange={(e) => setDraft({ ...draft, occasion: e.target.value })}
+            onChange={(e) => onChangeDraft((prev) => ({ ...prev, occasion: e.target.value }))}
             className="w-full px-4 py-3 rounded-xl border border-[#6B1D2F]/25 bg-[#ECE2D3] text-[#1E1B18] font-medium focus:outline-none focus:border-[#6B1D2F]"
           >
-            <option value="Корпоратив / Тимбилдинг">Корпоратив / Тимбилдинг</option>
-            <option value="День рождения / Юбилей">День рождения / Юбилей</option>
-            <option value="Девичник / Мальчишник">Девичник / Мальчишник</option>
-            <option value="Камерный ужин / Свидание">Камерный ужин / Свидание</option>
-            <option value="Другой частный праздник">Другой частный праздник</option>
+            <option value="Корпоратив / Тимбилдинг">Корпоратив / Тимбилдинг (18+)</option>
+            <option value="Новогодний корпоратив в ресторане или офисе">
+              Новогодний корпоратив в ресторане или офисе
+            </option>
+            <option value="День рождения / Юбилей">Необычный день рождения / Юбилей</option>
+            <option value="Свадьба / Девичник / Мальчишник">Свадьба / Девичник / Мальчишник</option>
+            <option value="Камерный ужин / Частный праздник">Камерный ужин / Частный праздник</option>
           </select>
         </div>
 
-        {/* Guests */}
+        {/* 3. Numeric Guests Input */}
         <div className="flex flex-col gap-2">
-          <label className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
-            3. Количество участников
+          <label htmlFor="calc-guests" className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
+            3. Количество гостей
           </label>
-          <select
-            value={draft.guests}
-            onChange={(e) => setDraft({ ...draft, guests: e.target.value })}
-            className="w-full px-4 py-3 rounded-xl border border-[#6B1D2F]/25 bg-[#ECE2D3] text-[#1E1B18] font-medium focus:outline-none focus:border-[#6B1D2F]"
-          >
-            <option value="6–10 гостей (камерный формат)">6–10 гостей (камерный формат)</option>
-            <option value="10–20 гостей (оптимально)">10–20 гостей (оптимально)</option>
-            <option value="20–40 гостей (большой праздник)">20–40 гостей (большой праздник)</option>
-            <option value="40+ гостей (масштабное событие)">40+ гостей (масштабное событие)</option>
-          </select>
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => onChangeDraft((prev) => ({ ...prev, guests: Math.max(1, (prev.guests || 1) - 1) }))}
+              className="w-12 h-12 rounded-xl border border-[#6B1D2F]/25 bg-[#ECE2D3] text-[#6B1D2F] flex items-center justify-center hover:bg-[#6B1D2F]/10 transition-colors shrink-0"
+              aria-label="Уменьшить количество гостей"
+            >
+              <Minus className="w-4 h-4" />
+            </button>
+            <input
+              id="calc-guests"
+              type="number"
+              min={1}
+              max={300}
+              inputMode="numeric"
+              value={draft.guests}
+              onChange={(e) => handleGuestsChange(e.target.value)}
+              className="w-full px-4 py-3 rounded-xl border border-[#6B1D2F]/25 bg-[#ECE2D3] text-[#1E1B18] font-semibold text-center focus:outline-none focus:border-[#6B1D2F]"
+            />
+            <button
+              type="button"
+              onClick={() => onChangeDraft((prev) => ({ ...prev, guests: Math.min(300, (prev.guests || 1) + 1) }))}
+              className="w-12 h-12 rounded-xl border border-[#6B1D2F]/25 bg-[#ECE2D3] text-[#6B1D2F] flex items-center justify-center hover:bg-[#6B1D2F]/10 transition-colors shrink-0"
+              aria-label="Увеличить количество гостей"
+            >
+              <Plus className="w-4 h-4" />
+            </button>
+          </div>
         </div>
 
-        {/* Date & Location */}
-        <div className="grid grid-cols-2 gap-4">
+        {/* 4 & 5. Date & City / Venue */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
+            <label htmlFor="calc-date" className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
               4. Желаемая дата
             </label>
             <input
+              id="calc-date"
               type="date"
               value={draft.date}
-              onChange={(e) => setDraft({ ...draft, date: e.target.value })}
+              onChange={(e) => onChangeDraft((prev) => ({ ...prev, date: e.target.value }))}
               className="w-full px-4 py-3 rounded-xl border border-[#6B1D2F]/25 bg-[#ECE2D3] text-[#1E1B18] font-medium focus:outline-none focus:border-[#6B1D2F]"
             />
           </div>
           <div className="flex flex-col gap-2">
-            <label className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
+            <label htmlFor="calc-location" className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
               5. Город / Площадка
             </label>
             <input
+              id="calc-location"
               type="text"
               value={draft.location}
-              onChange={(e) => setDraft({ ...draft, location: e.target.value })}
-              placeholder="Симферополь, Севастополь, Ялта / МСК / СПб / НН"
+              onChange={(e) => onChangeDraft((prev) => ({ ...prev, location: e.target.value }))}
+              placeholder="Симферополь, Ялта, Севастополь..."
               className="w-full px-4 py-3 rounded-xl border border-[#6B1D2F]/25 bg-[#ECE2D3] text-[#1E1B18] font-medium focus:outline-none focus:border-[#6B1D2F]"
             />
           </div>
+        </div>
+      </div>
+
+      {/* Travel Checkbox + Estimated Total */}
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-stretch">
+        <label className="md:col-span-6 flex items-start gap-3.5 p-4 rounded-2xl bg-[#FAF6F0] border border-[#6B1D2F]/20 cursor-pointer hover:border-[#6B1D2F]/40 transition-colors">
+          <input
+            type="checkbox"
+            checked={draft.withTravel}
+            onChange={(e) => onChangeDraft((prev) => ({ ...prev, withTravel: e.target.checked }))}
+            className="mt-1 w-5 h-5 rounded accent-[#6B1D2F] shrink-0"
+          />
+          <div className="flex flex-col">
+            <span className="text-sm font-bold text-[#1E1B18]">С выездом</span>
+            <span className="text-xs text-[#6B1D2F] font-medium mt-0.5">
+              Выезд оплачивается по договорённости
+            </span>
+          </div>
+        </label>
+
+        <div className="md:col-span-6 p-4 rounded-2xl bg-[#221418] text-[#FAF6F0] border border-[#B8925A]/40 flex flex-col justify-center">
+          <div className="flex items-baseline justify-between gap-2 flex-wrap">
+            <span className="text-xs uppercase tracking-wider text-[#D4B07A] font-semibold">
+              Предварительный расчёт
+            </span>
+            <span className="font-serif text-2xl sm:text-3xl font-bold text-[#FAF6F0]">
+              {formatRub(estimatedTotal)}
+            </span>
+          </div>
+          <p className="text-xs text-[#FAF6F0]/75 mt-1">
+            {safeGuests} {safeGuests === 1 ? 'гость' : safeGuests < 5 ? 'гостя' : 'гостей'} ×{' '}
+            {formatRub(selectedProgram.pricePerGuest)}
+            {draft.withTravel ? ' • Выезд оплачивается по договорённости' : ''}
+          </p>
         </div>
       </div>
 
@@ -786,8 +1108,9 @@ function CalculatorWidget({ onOpenProposal }: { onOpenProposal: (draft: EventDra
         <div className="flex items-center justify-between flex-wrap gap-2">
           <span className="text-xs uppercase tracking-wider font-bold text-[#6B1D2F]">Готовый текст заявки</span>
           <button
-            onClick={() => onOpenProposal(draft)}
-            className="px-4 py-2 rounded-xl bg-[#6B1D2F]/10 text-[#6B1D2F] text-xs font-bold hover:bg-[#6B1D2F]/25 transition-all flex items-center gap-1.5"
+            type="button"
+            onClick={onOpenProposal}
+            className="px-4 py-2 rounded-xl bg-[#6B1D2F]/10 text-[#6B1D2F] text-xs font-bold hover:bg-[#6B1D2F]/20 transition-all flex items-center gap-1.5"
           >
             <FileText className="w-3.5 h-3.5" />
             <span>Открыть коммерческое предложение (КП)</span>
@@ -796,8 +1119,9 @@ function CalculatorWidget({ onOpenProposal }: { onOpenProposal: (draft: EventDra
         <div className="bg-[#ECE2D3] rounded-xl p-4 border border-[#6B1D2F]/15 font-mono text-xs sm:text-sm text-[#1E1B18] whitespace-pre-wrap leading-relaxed">
           {summaryText}
         </div>
-        <div className="flex flex-wrap items-center gap-4 pt-2">
+        <div className="flex flex-wrap items-center gap-3 pt-2">
           <button
+            type="button"
             onClick={handleCopy}
             className="px-6 py-3 rounded-xl bg-[#6B1D2F] text-[#FAF6F0] text-xs sm:text-sm font-semibold hover:bg-[#4A1220] transition-all flex items-center gap-2 shadow-sm"
           >
@@ -812,19 +1136,24 @@ function CalculatorWidget({ onOpenProposal }: { onOpenProposal: (draft: EventDra
             className="px-6 py-3 rounded-xl bg-[#0088cc] text-white text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity flex items-center gap-2"
           >
             <Send className="w-4 h-4" />
-            <span>Написать в Telegram</span>
+            <span>Telegram ({CONTACT_TELEGRAM_HANDLE})</span>
           </a>
           <a
-            href={maxUrl}
-            onClick={trackMax}
+            href={CONTACT_MAX_URL}
+            onClick={handleMaxClick}
             target="_blank"
             rel="noopener noreferrer"
             className="px-6 py-3 rounded-xl bg-[#2C3E50] text-white text-xs sm:text-sm font-semibold hover:opacity-90 transition-opacity flex items-center gap-2"
           >
             <PhoneCall className="w-4 h-4" />
-            <span>Написать в MAX</span>
+            <span>MAX: {CONTACT_PHONE_DISPLAY}</span>
           </a>
         </div>
+        {maxHint && (
+          <p className="text-xs text-[#6B1D2F] font-medium">
+            Текст заявки скопирован — вставьте его в чат MAX по номеру {CONTACT_PHONE_DISPLAY}.
+          </p>
+        )}
       </div>
     </div>
   );
@@ -832,17 +1161,17 @@ function CalculatorWidget({ onOpenProposal }: { onOpenProposal: (draft: EventDra
 
 // --- Printable Commercial Proposal Modal (КП) ---
 function ProposalModal({ draft, onClose }: { draft: EventDraft; onClose: () => void }) {
+  const program = getProgramById(draft.programId);
+  const safeGuests = Math.max(1, draft.guests || 1);
+  const estimatedTotal = safeGuests * program.pricePerGuest;
+
   const handlePrint = () => {
     window.print();
   };
 
-  const cleanGuests = draft.guests.replace(/\s*\(.*?\)/g, '').trim();
-
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 sm:p-6 overflow-y-auto animate-fadeIn">
       <div className="bg-[#FAF6F0] rounded-3xl border border-[#6B1D2F]/20 max-w-3xl w-full p-6 sm:p-10 shadow-2xl relative flex flex-col gap-8 my-8 print:m-0 print:shadow-none print:border-none print:w-full print:max-w-none">
-        
-        {/* Close Button (Hidden on Print) */}
         <button
           onClick={onClose}
           className="absolute top-6 right-6 p-2 rounded-full bg-[#6B1D2F]/10 text-[#6B1D2F] hover:bg-[#6B1D2F]/25 transition-colors print:hidden"
@@ -864,12 +1193,15 @@ function ProposalModal({ draft, onClose }: { draft: EventDraft; onClose: () => v
             </div>
             <div>
               <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#6B1D2F]">Evgenika Club</h2>
-              <span className="text-xs uppercase tracking-widest text-[#B8925A] font-semibold">Коммерческое предложение</span>
+              <span className="text-xs uppercase tracking-widest text-[#B8925A] font-semibold">
+                Коммерческое предложение
+              </span>
             </div>
           </div>
-          <div className="text-xs text-[#1E1B18]/70 text-right sm:block">
-            <p className="font-semibold text-[#1E1B18]">Выездные винные игры и дегустации</p>
+          <div className="text-xs text-[#1E1B18]/75 sm:text-right">
+            <p className="font-semibold text-[#1E1B18]">Винное казино и выездные дегустации в Крыму</p>
             <p>Дата формирования: {new Date().toLocaleDateString('ru-RU')}</p>
+            <p className="mt-0.5 font-medium text-[#6B1D2F]">{CONTACT_PHONE_DISPLAY}</p>
           </div>
         </div>
 
@@ -881,22 +1213,31 @@ function ProposalModal({ draft, onClose }: { draft: EventDraft; onClose: () => v
             </h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
               <div>
-                <span className="text-[#1E1B18]/60 block text-xs uppercase tracking-wider">Выбранный формат</span>
-                <strong className="text-[#6B1D2F] text-base">{draft.format}</strong>
+                <span className="text-[#1E1B18]/60 block text-xs uppercase tracking-wider">Выбранная программа</span>
+                <strong className="text-[#6B1D2F] text-base">
+                  {program.name} ({formatRub(program.pricePerGuest)} / гость)
+                </strong>
               </div>
               <div>
                 <span className="text-[#1E1B18]/60 block text-xs uppercase tracking-wider">Повод события</span>
                 <strong className="text-[#1E1B18]">{draft.occasion}</strong>
               </div>
               <div>
-                <span className="text-[#1E1B18]/60 block text-xs uppercase tracking-wider">Количество гостей</span>
-                <strong className="text-[#1E1B18]">{cleanGuests}</strong>
+                <span className="text-[#1E1B18]/60 block text-xs uppercase tracking-wider">Количество гостей и расчёт</span>
+                <strong className="text-[#1E1B18]">
+                  {safeGuests} гостей • {formatRub(estimatedTotal)}
+                </strong>
               </div>
               <div>
-                <span className="text-[#1E1B18]/60 block text-xs uppercase tracking-wider">Дата и локация</span>
+                <span className="text-[#1E1B18]/60 block text-xs uppercase tracking-wider">Дата, локация и выезд</span>
                 <strong className="text-[#1E1B18]">
-                  {draft.date ? draft.date : 'уточняется'} / {draft.location.trim() || 'Республика Крым / МСК / СПб'}
+                  {draft.date ? draft.date : 'уточняется'} / {draft.location.trim() || 'Республика Крым'}
                 </strong>
+                {draft.withTravel && (
+                  <span className="block text-xs text-[#6B1D2F] mt-0.5">
+                    С выездом — Выезд оплачивается по договорённости
+                  </span>
+                )}
               </div>
             </div>
           </div>
@@ -906,53 +1247,74 @@ function ProposalModal({ draft, onClose }: { draft: EventDraft; onClose: () => v
               Что входит в организацию под ключ
             </h3>
             <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-[#1E1B18]/85">
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#B8925A]" /> Премиальная винная карта</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#B8925A]" /> Профессиональные бокалы</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#B8925A]" /> Игровое сукно, фишки и реквизит</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#B8925A]" /> Работа ведущего-сомелье</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#B8925A]" /> Индивидуальный тайминг и сценарий</li>
-              <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#B8925A]" /> Доставка и монтаж оборудования</li>
+              <li className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-[#B8925A]" /> Подобранная винная карта
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-[#B8925A]" /> Профессиональные бокалы
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-[#B8925A]" /> Игровое сукно, фишки и чехлы
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-[#B8925A]" /> Работа ведущего-сомелье
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-[#B8925A]" /> Индивидуальный сценарий вечера
+              </li>
+              <li className="flex items-center gap-2">
+                <Check className="w-4 h-4 text-[#B8925A]" /> Подготовка и сервис площадки
+              </li>
             </ul>
           </div>
 
           <div className="bg-[#6B1D2F]/8 rounded-2xl p-6 border border-[#6B1D2F]/20 flex flex-col gap-3 text-center sm:text-left">
-            <h4 className="font-serif text-base font-bold text-[#6B1D2F]">Как забронировать дату и получить расчет</h4>
+            <h4 className="font-serif text-base font-bold text-[#6B1D2F]">Контакты для подтверждения брони</h4>
             <p className="text-sm text-[#1E1B18]/80 leading-relaxed">
-              Свяжитесь с нами удобным способом для согласования меню, деталей площадки и окончательной стоимости:
+              Свяжитесь с нами в Telegram, MAX или по телефону {CONTACT_PHONE_DISPLAY}, чтобы согласовать винную карту и площадку:
             </p>
-            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-4 pt-2">
+            <div className="flex flex-wrap items-center justify-center sm:justify-start gap-3 pt-2">
               <a
-                href={`${CONTACT_TELEGRAM}?text=${encodeURIComponent(buildBookingMessage(draft))}`}
+                href={`${CONTACT_TELEGRAM_URL}?text=${encodeURIComponent(buildBookingMessage(draft))}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-xl bg-[#0088cc] text-white text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-2"
               >
                 <Send className="w-3.5 h-3.5" />
-                <span>Telegram: @eugenica_club</span>
+                <span>Telegram: {CONTACT_TELEGRAM_HANDLE}</span>
               </a>
               <a
-                href={`${CONTACT_MAX}?text=${encodeURIComponent(buildBookingMessage(draft))}`}
+                href={CONTACT_MAX_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-5 py-2.5 rounded-xl bg-[#2C3E50] text-white text-xs font-semibold hover:opacity-90 transition-opacity flex items-center gap-2"
               >
                 <PhoneCall className="w-3.5 h-3.5" />
-                <span>MAX</span>
+                <span>MAX: {CONTACT_PHONE_DISPLAY}</span>
+              </a>
+              <a
+                href={CONTACT_PHONE_HREF}
+                className="px-5 py-2.5 rounded-xl bg-[#6B1D2F] text-[#FAF6F0] text-xs font-semibold hover:bg-[#4A1220] transition-colors flex items-center gap-2"
+              >
+                <PhoneCall className="w-3.5 h-3.5" />
+                <span>{CONTACT_PHONE_DISPLAY}</span>
               </a>
             </div>
           </div>
         </div>
 
         {/* Footer & Compliance Notice */}
-        <div className="border-t border-[#6B1D2F]/20 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#1E1B18]/60 text-center sm:text-left">
-          <p>18+. Услуги оказываются самозанятым специалистом (плательщиком НПД). Дистанционная продажа алкоголя не ведется. Предварительный расчет не является публичной офертой.</p>
-          <div className="flex items-center gap-3 print:hidden">
+        <div className="border-t border-[#6B1D2F]/20 pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#1E1B18]/65 text-center sm:text-left">
+          <p>
+            18+. Услуги оказываются самозанятым специалистом (плательщиком НПД). Дистанционная продажа алкоголя не ведётся. Предварительный расчёт не является публичной офертой.
+          </p>
+          <div className="flex items-center gap-3 print:hidden shrink-0">
             <button
               onClick={handlePrint}
               className="px-5 py-2.5 rounded-xl bg-[#6B1D2F] text-[#FAF6F0] font-semibold hover:bg-[#4A1220] transition-colors flex items-center gap-2 shadow-sm"
             >
               <Printer className="w-4 h-4" />
-              <span>Печать / Сохранить в PDF</span>
+              <span>Печать / PDF</span>
             </button>
             <button
               onClick={onClose}
@@ -962,176 +1324,50 @@ function ProposalModal({ draft, onClose }: { draft: EventDraft; onClose: () => v
             </button>
           </div>
         </div>
-
       </div>
     </div>
   );
 }
 
-// --- Page 2: Formats & Rules ---
-function FormatsPage({ onNavigate }: { onNavigate: (hash: string) => void }) {
-  return (
-    <div className="flex flex-col gap-24 pb-24 pt-8">
-      {/* Header Banner */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 w-full text-center">
-        <span className="text-xs uppercase tracking-widest text-[#B8925A] font-semibold">Каталог программ</span>
-        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-[#1E1B18] mt-2">
-          Форматы винных игр и дегустаций
-        </h1>
-        <p className="text-base sm:text-lg text-[#1E1B18]/75 max-w-2xl mx-auto mt-4 leading-relaxed">
-          Подробный разбор каждой программы: правила, реквизит, тайминг и почему это захватывающе даже для тех, кто впервые знакомится с винной культурой.
-        </p>
-      </section>
-
-      {/* Detailed Formats Breakdown (6 distinct formats with distinct imagery) */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-8 w-full flex flex-col gap-20">
-        <div className="text-center max-w-3xl mx-auto">
-          <h2 className="font-serif text-2xl sm:text-4xl font-bold text-[#1E1B18]">
-            Форматы вечеров: винное казино, квиз, слепая дегустация и мафия
-          </h2>
-        </div>
-
-        <FormatDetailRow
-          image={CARD_WINE_CASINO_SRC}
-          badge="Хит вечера"
-          title="1. Винное казино"
-          subtitle="Азарт классической рулетки в сочетании с благородными ароматами"
-          rules={[
-            'Бутылки вина упаковываются в непрозрачные чехлы (номера от 1 до 6).',
-            'Участники получают игровые фишки и делают ставки на игровом сукне.',
-            'Можно ставить на цвет (красное/белое), страну, крепость, год урожая или сорт винограда.',
-            'Сомелье-крупье раскрывает карты и рассказывает увлекательные истории о каждом образце.'
-          ]}
-          duration="1.5 – 2 часа"
-          participants="От 6 до 40 человек"
-        />
-
-        <FormatDetailRow
-          image={CARD_WINE_QUIZ_SRC}
-          badge="Интеллектуальное шоу"
-          title="2. Винный квиз"
-          subtitle="Интерактивное командное состязание на эрудицию, логику и обоняние"
-          rules={[
-            'Гости делятся на команды и соревнуются в нескольких раундах.',
-            'Вопросы на экране и в бланках: от географии виноделия до кино и гастрономии.',
-            'Слепые мини-дегустации на скорость и определение ароматов по нотницам.',
-            'Победители получают памятные призы и титул знатоков вечера.'
-          ]}
-          duration="2 часа"
-          participants="От 8 до 60 человек"
-          reverse
-        />
-
-        <FormatDetailRow
-          image={CARD_BLIND_TASTING_SRC}
-          badge="Классика сомелье"
-          title="3. Слепая дегустация вин"
-          subtitle="Глубокое погружение в органолептику редких вин и терруаров"
-          rules={[
-            'Знакомство с техникой дегустации: цвет, аэрация, первый и второй нос, послевкусие.',
-            'Сравнение вин одного сортового состава из разных уголков мира (Старый и Новый Свет).',
-            'Профессиональная подача с правильными гастрономическими парами (сыры, орехи, фрукты).',
-            'Живой диалог с сомелье без сложных и скучных терминов.'
-          ]}
-          duration="1.5 – 2 часа"
-          participants="От 6 до 30 человек"
-        />
-
-        <FormatDetailRow
-          image={CARD_WINE_MAFIA_SRC}
-          badge="Детективный интерактив"
-          title="4. Винная мафия"
-          subtitle="Психологическая игра в новом благородном формате"
-          rules={[
-            'Знакомые правила мафии в винной стилистике с авторским реквизитом.',
-            'Среди мирных виноделов скрывается коварный сомелье-фальсификатор.',
-            'Каждый игрок защищает свой сорт и аргументирует выбор.',
-            'Максимум веселья, живого общения и позитивных эмоций.'
-          ]}
-          duration="2 часа"
-          participants="От 10 до 25 человек"
-          reverse
-        />
-
-        <FormatDetailRow
-          image={CARD_SABRAGEMENT_SRC}
-          badge="Шоу-элемент"
-          title="5. Винная церемония и сабраж"
-          subtitle="Эффектное открытие бутылки игристого саблей"
-          rules={[
-            'Исторический экскурс в традиции французских гусар и царских дворов.',
-            'Инструктаж по безопасности и мастер-класс по сабражу для виновника торжества или гостей.',
-            'Праздничный бокал игристого для каждого участника.',
-            'Яркие фотографии и видео на память.'
-          ]}
-          duration="30 – 45 минут (как часть вечера)"
-          participants="Без ограничений"
-        />
-
-        <FormatDetailRow
-          image={CARD_SOMMELIER_BUFFET_SRC}
-          badge="Премиум сервис"
-          title="6. Выездной сомелье на фуршет и ужин"
-          subtitle="Изысканное винное сопровождение вашего welcome-мероприятия и ужина"
-          rules={[
-            'Профессиональная подача вин на открытии мероприятия, фуршете или ужине.',
-            'Сомелье знакомит гостей с историей напитков и помогает с выбором сочетаний.',
-            'Элегантная подача, эстетика и поддержание атмосферы высокой культуры.',
-            'Индивидуальный подбор ассортимента под ваш бюджет и концепцию.'
-          ]}
-          duration="от 2 часов"
-          participants="Без ограничений"
-          reverse
-        />
-      </section>
-
-      {/* "Как проходит вечер и что входит в программу" Checklist in Merlot-Espresso (#221418) */}
-      <ProgramIncludedSection />
-
-      {/* SEO-friendly FAQ Accordion */}
-      <FaqSection />
-    </div>
-  );
-}
-
+// --- What Is Included Section ---
 function ProgramIncludedSection() {
   return (
     <section className="bg-[#221418] text-[#FAF6F0] py-20 px-4 sm:px-8 border-y border-[#B8925A]/20">
       <div className="max-w-7xl mx-auto flex flex-col gap-12">
         <div className="text-center max-w-3xl mx-auto">
-          <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">Все включено</span>
+          <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">Всё включено</span>
           <h2 className="font-serif text-2xl sm:text-4xl font-bold mt-2 text-[#FAF6F0]">
-            Как проходит вечер и что входит в программу
+            Как проходит вечер с выездным сомелье и что входит в программу
           </h2>
           <p className="text-sm sm:text-base text-[#FAF6F0]/80 mt-2">
-            Мы берем на себя 100% забот: от премиального реквизита и бокалов до работы профессионального ведущего-сомелье.
+            Мы берём на себя все организационные детали — от дегустационных бокалов и игрового сукна до подбора винной карты и атмосферы праздника.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           <CheckItem
-            title="Премиальная винная карта"
-            desc="Отборные вина проверенных хозяйств Европы и Нового Света, гармонично подобранные под ваш формат."
+            title="Винная карта под ваш вкус"
+            desc="Отборные вина проверенных виноделен Крыма, Европы и Нового Света, подобранные под выбранную программу."
           />
           <CheckItem
             title="Профессиональные бокалы"
-            desc="Набор дегустационных бокалов правильной формы для каждого участника."
+            desc="Дегустационные бокалы правильной формы и сервировка зоны для каждого участника мероприятия."
           />
           <CheckItem
-            title="Игровой реквизит и сукно"
-            desc="Брендированное игровое поле для винного казино, фишки, рулетка, слепые чехлы и бланки."
+            title="Игровое сукно и реквизит"
+            desc="Поле для винного казино, фишки, слепые чехлы для бутылок, дегустационные листы и ароматические подсказки."
           />
           <CheckItem
             title="Работа ведущего-сомелье"
-            desc="Опытный сомелье с харизмой и чувством юмора, который удержит внимание любой аудитории."
+            desc="Опытный выездной сомелье с харизмой и чувством юмора, который легко вовлечёт и новичков, и знатоков."
           />
           <CheckItem
             title="Индивидуальный сценарий"
-            desc="Тайминг вечера, адаптированный под ваш праздник, банкет или корпоративную программу."
+            desc="Тайминг вечера адаптируется под формат ресторана, офисного корпоратива, свадьбы или домашнего праздника."
           />
           <CheckItem
-            title="Доставка и монтаж"
-            desc="Полная логистика: привезем оборудование, настроим свет и подготовим зону к началу игры."
+            title="Удобный выезд по Крыму"
+            desc="Работаем в Симферополе, Ялте, Севастополе и по всему полуострову — выезд оплачивается по договорённости."
           />
         </div>
       </div>
@@ -1139,104 +1375,26 @@ function ProgramIncludedSection() {
   );
 }
 
+// --- Expanded SEO FAQ Section ---
 function FaqSection() {
   return (
-    <section id="faq" className="max-w-4xl mx-auto px-4 sm:px-8 w-full flex flex-col gap-10 pt-4">
+    <section id="faq" className="max-w-4xl mx-auto px-4 sm:px-8 w-full flex flex-col gap-10 pt-4 scroll-mt-24">
       <div className="text-center">
         <span className="text-xs uppercase tracking-widest text-[#B8925A] font-semibold">Ответы на вопросы</span>
         <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1B18] mt-2">
-          Частые вопросы о винных играх и дегустациях
+          Частые вопросы о винном казино, выездной дегустации вин и работе сомелье в Крыму
         </h2>
-        <p className="text-sm text-[#1E1B18]/70 mt-2">Все, что нужно знать перед бронированием вашей винной игры.</p>
+        <p className="text-sm text-[#1E1B18]/75 mt-2">
+          Всё, что важно знать перед бронированием праздника в Симферополе, Ялте или Севастополе.
+        </p>
       </div>
 
       <div className="flex flex-col gap-4">
-        <FaqItem
-          question="Нужно ли гостям разбираться в вине?"
-          answer="Совсем нет! Наши игры и дегустации созданы специально для того, чтобы увлекать как новичков, так и искушенных ценителей. Правила объясняются за 3 минуты, а ведущий сопровождает каждый шаг интересными фактами и подсказками."
-        />
-        <FaqItem
-          question="Где могут проходить мероприятия?"
-          answer="Мы проводим мероприятия в Республике Крым (Симферополь, Севастополь, Ялта), а также возможно проведение в МСК, СПб и Нижнем Новгороде. События могут проходить в ресторанах, офисах, лофтах или на винодельнях."
-        />
-        <FaqItem
-          question="Сколько по времени длится программа?"
-          answer="Стандартная активная игровая программа (винное казино или квиз) длится от 1.5 до 2 часов. Время может быть гибко настроено под тайминг вашего банкета или фуршета."
-        />
-        <FaqItem
-          question="Как забронировать дату?"
-          answer="Вы можете воспользоваться калькулятором на главной странице, скопировать готовый бриф и написать нам в Telegram или MAX, либо просто забронировать удобным способом. Мы согласуем меню, дату и зафиксируем бронь."
-        />
+        {FAQ_ITEMS.map((item, idx) => (
+          <FaqItem key={item.question} question={item.question} answer={item.answer} defaultOpen={idx < 2} />
+        ))}
       </div>
     </section>
-  );
-}
-
-function FormatDetailRow({
-  image,
-  badge,
-  title,
-  subtitle,
-  rules,
-  duration,
-  participants,
-  reverse = false
-}: {
-  image: string;
-  badge: string;
-  title: string;
-  subtitle: string;
-  rules: string[];
-  duration: string;
-  participants: string;
-  reverse?: boolean;
-}) {
-  return (
-    <div className={`grid grid-cols-1 lg:grid-cols-12 gap-10 items-center ${reverse ? 'lg:flex-row-reverse' : ''}`}>
-      <div className={`lg:col-span-6 ${reverse ? 'lg:order-2' : ''}`}>
-        <div className="relative rounded-2xl overflow-hidden shadow-xl border border-[#6B1D2F]/15 aspect-[4/3] group">
-          <SafeImage
-            src={image}
-            alt={title}
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-            title={title}
-          />
-          <div className="absolute top-4 left-4 bg-[#6B1D2F] text-[#FAF6F0] text-xs font-semibold px-3 py-1 rounded-full shadow-sm">
-            {badge}
-          </div>
-        </div>
-      </div>
-
-      <div className={`lg:col-span-6 flex flex-col gap-6 ${reverse ? 'lg:order-1' : ''}`}>
-        <div>
-          <h3 className="font-serif text-2xl sm:text-3xl font-bold text-[#1E1B18]">{title}</h3>
-          <p className="text-sm sm:text-base text-[#B8925A] font-medium mt-1">{subtitle}</p>
-        </div>
-
-        <div className="flex flex-col gap-3">
-          <span className="text-xs uppercase tracking-wider font-bold text-[#6B1D2F]">Как проходит игра:</span>
-          <ul className="flex flex-col gap-2.5">
-            {rules.map((rule, idx) => (
-              <li key={idx} className="flex items-start gap-3 text-sm text-[#1E1B18]/85">
-                <CheckCircle className="w-4 h-4 text-[#B8925A] shrink-0 mt-0.5" />
-                <span>{rule}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="flex flex-wrap gap-6 pt-2 border-t border-[#6B1D2F]/10 text-xs sm:text-sm text-[#1E1B18]/70">
-          <div className="flex items-center gap-2">
-            <Clock className="w-4 h-4 text-[#6B1D2F]" />
-            <span>Длительность: <strong>{duration}</strong></span>
-          </div>
-          <div className="flex items-center gap-2">
-            <Users className="w-4 h-4 text-[#6B1D2F]" />
-            <span>Участники: <strong>{participants}</strong></span>
-          </div>
-        </div>
-      </div>
-    </div>
   );
 }
 
@@ -1244,7 +1402,7 @@ function CheckItem({ title, desc }: { title: string; desc: string }) {
   return (
     <div className="p-6 rounded-2xl bg-[#2C1A20] border border-[#B8925A]/30 flex flex-col gap-3 shadow-sm">
       <div className="flex items-center gap-3">
-        <CheckSquare className="w-5 h-5 text-[#D4B07A]" />
+        <CheckSquare className="w-5 h-5 text-[#D4B07A] shrink-0" />
         <h3 className="font-serif text-lg font-bold text-[#FAF6F0]">{title}</h3>
       </div>
       <p className="text-sm text-[#FAF6F0]/75 leading-relaxed">{desc}</p>
@@ -1252,34 +1410,54 @@ function CheckItem({ title, desc }: { title: string; desc: string }) {
   );
 }
 
-function FaqItem({ question, answer }: { question: string; answer: string }) {
-  const [open, setOpen] = useState(false);
+function FaqItem({
+  question,
+  answer,
+  defaultOpen = false
+}: {
+  question: string;
+  answer: string;
+  defaultOpen?: boolean;
+}) {
+  const [open, setOpen] = useState(defaultOpen);
 
   return (
     <div className="border border-[#6B1D2F]/20 rounded-2xl bg-[#F3ECE1] overflow-hidden shadow-sm transition-all">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
+        aria-expanded={open}
         className="w-full p-6 text-left flex items-center justify-between gap-4 focus:outline-none"
       >
-        <span className="font-serif text-lg font-bold text-[#1E1B18]">{question}</span>
-        {open ? <ChevronUp className="w-5 h-5 text-[#6B1D2F]" /> : <ChevronDown className="w-5 h-5 text-[#6B1D2F]" />}
+        <h3 className="font-serif text-lg font-bold text-[#1E1B18]">{question}</h3>
+        {open ? (
+          <ChevronUp className="w-5 h-5 text-[#6B1D2F] shrink-0" />
+        ) : (
+          <ChevronDown className="w-5 h-5 text-[#6B1D2F] shrink-0" />
+        )}
       </button>
-      {open && (
-        <div className="px-6 pb-6 text-sm text-[#1E1B18]/80 leading-relaxed border-t border-[#6B1D2F]/15 pt-4 bg-[#E9DFD0]">
-          {answer}
+      <div
+        className={`grid transition-all duration-300 ease-in-out ${
+          open ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0'
+        }`}
+      >
+        <div className="overflow-hidden">
+          <div className="px-6 pb-6 text-sm text-[#1E1B18]/85 leading-relaxed border-t border-[#6B1D2F]/15 pt-4 bg-[#E9DFD0]">
+            {answer}
+          </div>
         </div>
-      )}
+      </div>
     </div>
   );
 }
 
 // --- Footer ---
-function Footer() {
+function Footer({ onScrollTo }: { onScrollTo: (id: string) => void }) {
   return (
     <footer className="bg-[#221418] text-[#FAF6F0] pt-16 pb-12 px-4 sm:px-8 border-t border-[#B8925A]/20 mt-auto print:hidden">
       <div className="max-w-7xl mx-auto flex flex-col gap-12">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          <div className="md:col-span-6 flex flex-col gap-4">
+          <div className="md:col-span-5 flex flex-col gap-4">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-full overflow-hidden border border-[#B8925A]/40 shrink-0 bg-[#F3ECE1] p-0.5 flex items-center justify-center">
                 <SafeImage
@@ -1289,35 +1467,78 @@ function Footer() {
                   title="Evgenika Club"
                 />
               </div>
-              <span className="font-serif text-2xl font-bold tracking-tight text-[#FAF6F0]">
-                Evgenika Club
-              </span>
+              <span className="font-serif text-2xl font-bold tracking-tight text-[#FAF6F0]">Evgenika Club</span>
             </div>
-            <p className="text-sm text-[#FAF6F0]/70 max-w-md leading-relaxed">
-              Элегантные выездные винные игры, казино и дегустации премиального формата для корпоративных и частных событий.
+            <p className="text-sm text-[#FAF6F0]/75 max-w-md leading-relaxed">
+              Выездное винное казино в Крыму, выездная и слепая дегустация вин, винная церемония и выездной сомелье на корпоратив, свадьбу, юбилей и день рождения в Симферополе, Ялте и Севастополе.
             </p>
           </div>
 
           <div className="md:col-span-3 flex flex-col gap-3">
             <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">Навигация</span>
-            <a href="#/" className="text-sm text-[#FAF6F0]/80 hover:text-white transition-colors">Главная страница</a>
-            <a href="#/formats" className="text-sm text-[#FAF6F0]/80 hover:text-white transition-colors">Форматы и игры</a>
-            <a href="#/formats" className="text-sm text-[#FAF6F0]/80 hover:text-white transition-colors">Вопросы и ответы</a>
+            <button
+              onClick={() => onScrollTo('programs-section')}
+              className="text-left text-sm text-[#FAF6F0]/80 hover:text-white transition-colors"
+            >
+              Программы и цены
+            </button>
+            <button
+              onClick={() => onScrollTo('occasions-section')}
+              className="text-left text-sm text-[#FAF6F0]/80 hover:text-white transition-colors"
+            >
+              Поводы и площадки
+            </button>
+            <button
+              onClick={() => onScrollTo('calculator-section')}
+              className="text-left text-sm text-[#FAF6F0]/80 hover:text-white transition-colors"
+            >
+              Калькулятор вечера
+            </button>
+            <button
+              onClick={() => onScrollTo('faq')}
+              className="text-left text-sm text-[#FAF6F0]/80 hover:text-white transition-colors"
+            >
+              Вопросы и ответы
+            </button>
           </div>
 
-          <div className="md:col-span-3 flex flex-col gap-3">
+          <div className="md:col-span-4 flex flex-col gap-3">
             <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">Контакты и бронь</span>
-            <span className="text-sm text-[#FAF6F0]/80">Республика Крым, Симферополь, Севастополь, Ялта, возможно проведение в МСК, СПб и Нижнем Новгороде</span>
-            <a href={CONTACT_TELEGRAM} target="_blank" rel="noopener noreferrer" className="text-sm text-[#D4B07A] hover:underline font-medium">
-              Telegram / Мессенджеры
+            <span className="text-sm text-[#FAF6F0]/80">
+              Республика Крым: Симферополь, Ялта, Севастополь и ЮБК
+            </span>
+            <a
+              href={CONTACT_PHONE_HREF}
+              className="text-base text-[#FAF6F0] hover:text-[#D4B07A] transition-colors font-semibold inline-flex items-center gap-2"
+            >
+              <PhoneCall className="w-4 h-4 text-[#D4B07A]" />
+              <span>{CONTACT_PHONE_DISPLAY}</span>
             </a>
+            <div className="flex flex-wrap items-center gap-4 text-sm pt-1">
+              <a
+                href={CONTACT_TELEGRAM_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#D4B07A] hover:underline font-medium"
+              >
+                Telegram: {CONTACT_TELEGRAM_HANDLE}
+              </a>
+              <a
+                href={CONTACT_MAX_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#D4B07A] hover:underline font-medium"
+              >
+                MAX: {CONTACT_PHONE_DISPLAY}
+              </a>
+            </div>
           </div>
         </div>
 
-        <div className="border-t border-[#B8925A]/20 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF6F0]/60">
+        <div className="border-t border-[#B8925A]/20 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#FAF6F0]/65">
           <p>© {new Date().getFullYear()} Evgenika Club. Все права защищены. Самозанятый (НПД).</p>
           <p className="text-center sm:text-right max-w-xl">
-            18+. Услуги проведения винных игр и дегустаций оказываются самозанятым специалистом (плательщиком НПД). Дистанционная продажа алкоголя не осуществляется. Предварительные расчеты не являются публичной офертой.
+            18+. Услуги проведения винных игр и дегустаций оказываются самозанятым специалистом (плательщиком НПД). Дистанционная продажа алкоголя не осуществляется. Предварительные расчёты не являются публичной офертой.
           </p>
         </div>
       </div>
