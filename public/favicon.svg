@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect width="64" height="64" rx="16" fill="#6B1D2F" />
+  <rect x="3" y="3" width="58" height="58" rx="13" fill="none" stroke="#B8925A" stroke-width="2.5" />
+  <!-- Left wine glass -->
+  <path d="M18 16 H29 L28 26 C27.7 30 25.5 32.5 23.5 32.5 C21.5 32.5 19.3 30 19 26 Z" fill="none" stroke="#FAF6F0" stroke-width="2.2" stroke-linejoin="round" />
+  <path d="M19.4 24.5 H27.6 L27.3 26.5 C27 29.3 25.3 31.3 23.5 31.3 C21.7 31.3 20 29.3 19.7 26.5 Z" fill="#B8925A" />
+  <line x1="23.5" y1="32.5" x2="23.5" y2="46" stroke="#FAF6F0" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="18.5" y1="46" x2="28.5" y2="46" stroke="#B8925A" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Right wine glass -->
+  <path d="M35 16 H46 L45 26 C44.7 30 42.5 32.5 40.5 32.5 C38.5 32.5 36.3 30 36 26 Z" fill="none" stroke="#FAF6F0" stroke-width="2.2" stroke-linejoin="round" />
+  <path d="M36.4 24.5 H44.6 L44.3 26.5 C44 29.3 42.3 31.3 40.5 31.3 C38.7 31.3 37 29.3 36.7 26.5 Z" fill="#B8925A" />
+  <line x1="40.5" y1="32.5" x2="40.5" y2="46" stroke="#FAF6F0" stroke-width="2.2" stroke-linecap="round" />
+  <line x1="35.5" y1="46" x2="45.5" y2="46" stroke="#B8925A" stroke-width="2.4" stroke-linecap="round" />
+  <!-- Subtle clink sparkle -->
+  <circle cx="32" cy="14" r="1.6" fill="#D4B07A" />
+</svg>

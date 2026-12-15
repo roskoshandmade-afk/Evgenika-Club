@@ -159,14 +159,14 @@ const FAQ_ITEMS = [
   },
   {
     question:
-      'Можно ли заказать интерактив на новогодний корпоратив в ресторане или офисе и другие развлечения для взрослых 18+ в Крыму?',
+      'Можно ли заказать интерактив на новогодний корпоратив в ресторане или офисе и корпоратив на Новый год для компании?',
     answer:
-      'Конечно! Мы привозим всё необходимое для интерактива на новогодний корпоратив в ресторане или офисе: игровое сукно, фишки, слепые чехлы, профессиональные бокалы и продуманную винную карту. Это интеллигентные развлечения на корпоратив для взрослых 18+ в Крыму, которые одинаково вовлекают и небольшую команду, и крупный коллектив.'
+      'Конечно! Мы проводим корпоратив на Новый год для компании и привозим всё необходимое для интерактива на новогодний корпоратив в ресторане или офисе: игровое сукно, фишки, слепые чехлы, профессиональные бокалы и продуманную винную карту. Это интеллигентные развлечения на корпоратив для взрослых 18+ в Крыму и деликатная организация праздников для взрослых, которые вовлекают и небольшую команду, и крупный коллектив.'
   },
   {
     question: 'Как организовать необычный день рождения в Крыму — в Ялте, Севастополе или Симферополе?',
     answer:
-      'Чтобы провести необычный день рождения в Крыму, Ялте, Севастополе или Симферополе, достаточно выбрать любимый формат — винное казино, винную или слепую дегустацию либо работу выездного сомелье — и площадку. Мы адаптируем сценарий и подборку вин под вкусы именинника и сделаем игру главным событием вечера.'
+      'Чтобы провести необычный день рождения в Крыму, Ялте, Севастополе или Симферополе, достаточно выбрать любимый формат — винное казино, винную или слепую дегустацию либо работу выездного сомелье — и площадку. Организация праздников для взрослых строится вокруг вкусов именинника и ваших гостей.'
   },
   {
     question: 'Сколько длится программа и как забронировать дату?',
@@ -174,6 +174,14 @@ const FAQ_ITEMS = [
       'Стандартная программа длится от 1,5 до 2 часов и гибко встраивается в тайминг банкета, фуршета или корпоратива. Для бронирования выберите программу и число гостей в калькуляторе, скопируйте готовый запрос и отправьте его в Telegram @kulikovaevm, в MAX или по телефону +7 930 815 42 30.'
   }
 ];
+
+const LOCATION_OPTIONS = [
+  'Крым, Симферополь, Севастополь, Ялта',
+  'Симферополь',
+  'Ялта',
+  'Севастополь',
+  'Южный берег Крыма (ЮБК)'
+] as const;
 
 // --- Booking Message Types & Helpers ---
 type EventDraft = {
@@ -193,7 +201,7 @@ const DEFAULT_DRAFT: EventDraft = {
   guests: 10,
   withTravel: true,
   date: '',
-  location: ''
+  location: 'Крым, Симферополь, Севастополь, Ялта'
 };
 
 function getProgramById(programId: ProgramId): ProgramItem {
@@ -214,7 +222,8 @@ function loadSavedDraft(): EventDraft {
       ? parsed.programId
       : DEFAULT_DRAFT.programId;
     const parsedGuests = Number(parsed.guests);
-    const guests = Number.isFinite(parsedGuests) && parsedGuests >= 1 ? Math.min(300, Math.round(parsedGuests)) : DEFAULT_DRAFT.guests;
+    const guests =
+      Number.isFinite(parsedGuests) && parsedGuests >= 1 ? Math.min(300, Math.round(parsedGuests)) : DEFAULT_DRAFT.guests;
 
     return {
       programId,
@@ -222,7 +231,10 @@ function loadSavedDraft(): EventDraft {
       guests,
       withTravel: typeof parsed.withTravel === 'boolean' ? parsed.withTravel : DEFAULT_DRAFT.withTravel,
       date: typeof parsed.date === 'string' ? parsed.date : '',
-      location: typeof parsed.location === 'string' ? parsed.location : ''
+      location:
+        typeof parsed.location === 'string' && parsed.location.trim()
+          ? parsed.location
+          : DEFAULT_DRAFT.location
     };
   } catch {
     return DEFAULT_DRAFT;
@@ -234,7 +246,7 @@ export function buildBookingMessage(draft: EventDraft): string {
   const safeGuests = Math.max(1, draft.guests || 1);
   const estimatedTotal = safeGuests * program.pricePerGuest;
   const cleanDate = draft.date ? draft.date : 'уточняется';
-  const cleanLocation = draft.location.trim() ? draft.location.trim() : 'Крым (уточняется)';
+  const cleanLocation = draft.location.trim() ? draft.location.trim() : DEFAULT_DRAFT.location;
   const travelLine = draft.withTravel
     ? 'С выездом (Выезд оплачивается по договорённости)'
     : 'Без выезда / уточнить площадку';
@@ -247,7 +259,7 @@ export function buildBookingMessage(draft: EventDraft): string {
     `• Предварительная стоимость программы: ${formatRub(estimatedTotal)}`,
     `• Логистика: ${travelLine}`,
     `• Желаемая дата: ${cleanDate}`,
-    `• Город / Площадка: ${cleanLocation}`,
+    `• Город / Локация: ${cleanLocation}`,
     '',
     'Жду подтверждения даты и подробности!'
   ].join('\n');
@@ -427,20 +439,20 @@ export default function App() {
             <div className="max-w-7xl mx-auto flex flex-col gap-12">
               <div className="text-center max-w-3xl mx-auto">
                 <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">
-                  Поводы и форматы 18+
+                  Организация праздников для взрослых • 18+
                 </span>
                 <h2 className="font-serif text-2xl sm:text-4xl font-bold mt-2 text-[#FAF6F0]">
-                  Развлечения на корпоратив для взрослых 18+ в Крыму, необычный день рождения и праздники
+                  Развлечения на корпоратив для взрослых 18+ в Крыму, корпоратив на Новый год для компании и необычный день рождения
                 </h2>
                 <p className="text-sm sm:text-base text-[#FAF6F0]/80 mt-3 leading-relaxed">
-                  Адаптируем винную карту, темп игры и сценарий под масштаб вашего события — от камерного ужина до большого корпоративного банкета.
+                  Деликатная организация праздников для взрослых: адаптируем винную карту, темп игры и сценарий под камерный ужин, свадьбу или большой корпоративный банкет.
                 </p>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <OccasionCard
                   title="Интерактив на новогодний корпоратив в ресторане или офисе"
-                  desc="Привезём игровое сукно, бокалы и подборку вин прямо в офис или банкетный зал. Идеальные развлечения на корпоратив для взрослых 18+ в Крыму."
+                  desc="Проводим корпоратив на Новый год для компании: привезём игровое сукно, бокалы и подборку вин прямо в офис или банкетный зал. Яркие развлечения на корпоратив для взрослых 18+ в Крыму."
                   icon={<Users className="w-6 h-6 text-[#D4B07A]" />}
                 />
                 <OccasionCard
@@ -454,7 +466,7 @@ export default function App() {
                   icon={<Wine className="w-6 h-6 text-[#D4B07A]" />}
                 />
                 <OccasionCard
-                  title="Выездной сомелье на корпоратив и камерный ужин"
+                  title="Выездной сомелье на корпоратив и организация праздников для взрослых"
                   desc="Деловые встречи, клиентские вечера и частные дегустации для узкого круга. Интеллигентный досуг, который сближает гостей с первых минут."
                   icon={<Star className="w-6 h-6 text-[#D4B07A]" />}
                 />
@@ -671,7 +683,7 @@ function StickyHeader({
           <div className="w-11 h-11 rounded-full overflow-hidden border border-[#B8925A]/40 shrink-0 bg-[#F3ECE1] p-0.5 flex items-center justify-center shadow-sm">
             <SafeImage
               src={LOGO_GLASSES_SRC}
-              alt="Evgenika Club Logo"
+              alt="Логотип Evgenika Club — два бокала вина"
               className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform"
               title="Evgenika Club"
               priority={true}
@@ -891,6 +903,11 @@ function CalculatorWidget({
 }) {
   const [copied, setCopied] = useState(false);
   const [maxHint, setMaxHint] = useState(false);
+  const [guestsInput, setGuestsInput] = useState<string>(String(draft.guests));
+
+  useEffect(() => {
+    setGuestsInput(String(draft.guests));
+  }, [draft.guests]);
 
   const selectedProgram = getProgramById(draft.programId);
   const safeGuests = Math.max(1, draft.guests || 1);
@@ -936,8 +953,8 @@ function CalculatorWidget({
   };
 
   const handleGuestsChange = (raw: string) => {
+    setGuestsInput(raw);
     if (raw === '') {
-      onChangeDraft((prev) => ({ ...prev, guests: 1 }));
       return;
     }
     const parsed = parseInt(raw, 10);
@@ -945,6 +962,13 @@ function CalculatorWidget({
       const clamped = Math.max(1, Math.min(300, parsed));
       onChangeDraft((prev) => ({ ...prev, guests: clamped }));
     }
+  };
+
+  const handleGuestsBlur = () => {
+    const parsed = parseInt(guestsInput, 10);
+    const valid = !Number.isNaN(parsed) && parsed >= 1 ? Math.min(300, parsed) : 1;
+    setGuestsInput(String(valid));
+    onChangeDraft((prev) => ({ ...prev, guests: valid }));
   };
 
   const telegramUrl = `${CONTACT_TELEGRAM_URL}?text=${encodeURIComponent(summaryText)}`;
@@ -959,7 +983,7 @@ function CalculatorWidget({
           Рассчитайте стоимость винного казино или выездной дегустации
         </h2>
         <p className="text-sm text-[#1E1B18]/75 mt-2">
-          Выберите программу и точное число гостей — расчёт сохраняется автоматически, а готовый запрос можно сразу отправить в Telegram или MAX.
+          Выберите программу, локацию и точное число гостей — расчёт сохраняется автоматически, а готовый запрос можно сразу отправить в Telegram или MAX.
         </p>
       </div>
 
@@ -996,18 +1020,18 @@ function CalculatorWidget({
           >
             <option value="Корпоратив / Тимбилдинг">Корпоратив / Тимбилдинг (18+)</option>
             <option value="Новогодний корпоратив в ресторане или офисе">
-              Новогодний корпоратив в ресторане или офисе
+              Корпоратив на Новый год для компании (ресторан / офис)
             </option>
             <option value="День рождения / Юбилей">Необычный день рождения / Юбилей</option>
             <option value="Свадьба / Девичник / Мальчишник">Свадьба / Девичник / Мальчишник</option>
-            <option value="Камерный ужин / Частный праздник">Камерный ужин / Частный праздник</option>
+            <option value="Камерный ужин / Частный праздник">Камерный ужин / Праздник для взрослых</option>
           </select>
         </div>
 
         {/* 3. Numeric Guests Input */}
         <div className="flex flex-col gap-2">
           <label htmlFor="calc-guests" className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
-            3. Количество гостей
+            3. Количество гостей (укажите точное число)
           </label>
           <div className="flex items-center gap-2">
             <button
@@ -1024,8 +1048,10 @@ function CalculatorWidget({
               min={1}
               max={300}
               inputMode="numeric"
-              value={draft.guests}
+              value={guestsInput}
               onChange={(e) => handleGuestsChange(e.target.value)}
+              onBlur={handleGuestsBlur}
+              placeholder="Например, 12"
               className="w-full px-4 py-3 rounded-xl border border-[#6B1D2F]/25 bg-[#ECE2D3] text-[#1E1B18] font-semibold text-center focus:outline-none focus:border-[#6B1D2F]"
             />
             <button
@@ -1039,7 +1065,7 @@ function CalculatorWidget({
           </div>
         </div>
 
-        {/* 4 & 5. Date & City / Venue */}
+        {/* 4 & 5. Date & City / Location */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="flex flex-col gap-2">
             <label htmlFor="calc-date" className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
@@ -1055,16 +1081,24 @@ function CalculatorWidget({
           </div>
           <div className="flex flex-col gap-2">
             <label htmlFor="calc-location" className="text-xs font-semibold uppercase tracking-wider text-[#6B1D2F]">
-              5. Город / Площадка
+              5. Локация
             </label>
-            <input
+            <select
               id="calc-location"
-              type="text"
-              value={draft.location}
+              value={
+                LOCATION_OPTIONS.includes(draft.location as (typeof LOCATION_OPTIONS)[number])
+                  ? draft.location
+                  : LOCATION_OPTIONS[0]
+              }
               onChange={(e) => onChangeDraft((prev) => ({ ...prev, location: e.target.value }))}
-              placeholder="Симферополь, Ялта, Севастополь..."
               className="w-full px-4 py-3 rounded-xl border border-[#6B1D2F]/25 bg-[#ECE2D3] text-[#1E1B18] font-medium focus:outline-none focus:border-[#6B1D2F]"
-            />
+            >
+              {LOCATION_OPTIONS.map((loc) => (
+                <option key={loc} value={loc}>
+                  {loc}
+                </option>
+              ))}
+            </select>
           </div>
         </div>
       </div>
@@ -1186,7 +1220,7 @@ function ProposalModal({ draft, onClose }: { draft: EventDraft; onClose: () => v
             <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-[#B8925A] shrink-0 bg-[#F3ECE1] p-0.5 shadow-sm flex items-center justify-center">
               <SafeImage
                 src={LOGO_GLASSES_SRC}
-                alt="Evgenika Club"
+                alt="Эмблема винного клуба Evgenika Club"
                 className="w-full h-full object-cover rounded-full"
                 title="Evgenika Club"
               />
@@ -1462,7 +1496,7 @@ function Footer({ onScrollTo }: { onScrollTo: (id: string) => void }) {
               <div className="w-11 h-11 rounded-full overflow-hidden border border-[#B8925A]/40 shrink-0 bg-[#F3ECE1] p-0.5 flex items-center justify-center">
                 <SafeImage
                   src={LOGO_GLASSES_SRC}
-                  alt="Evgenika Club"
+                  alt="Эмблема Evgenika Club — выездной винный клуб в Крыму"
                   className="w-full h-full object-cover rounded-full"
                   title="Evgenika Club"
                 />
