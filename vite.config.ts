@@ -11,7 +11,7 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       {
-        name: 'copy-and-fix-unbundled-src-assets',
+        name: 'copy-unbundled-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
@@ -23,29 +23,21 @@ export default defineConfig(() => {
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
           }
-
-          // Переписываем корневые /src/assets/ в относительные ./src/assets/ для GitHub Pages
-          const rewriteRootAssetPaths = (dir: string) => {
-            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-              const fullPath = path.join(dir, entry.name);
-              if (entry.isDirectory()) {
-                rewriteRootAssetPaths(fullPath);
-              } else if (/\.(html|js|css)$/i.test(entry.name)) {
-                const raw = fs.readFileSync(fullPath, 'utf8');
-                const fixed = raw.replace(/(["'`])\/src\/assets\//g, '$1./src/assets/');
-                if (fixed !== raw) {
-                  fs.writeFileSync(fullPath, fixed, 'utf8');
-                }
-              }
-            }
-          };
-
-          if (fs.existsSync(distDir)) {
-            rewriteRootAssetPaths(distDir);
-          }
         },
       },
     ],
+    build: {
+      rollupOptions: {
+        input: {
+          main: path.resolve(__dirname, 'index.html'),
+          simferopol: path.resolve(__dirname, 'simferopol/index.html'),
+          sevastopol: path.resolve(__dirname, 'sevastopol/index.html'),
+          yalta: path.resolve(__dirname, 'yalta/index.html'),
+          vyezdnoySomele: path.resolve(__dirname, 'vyezdnoy-somele/index.html'),
+          korporativ: path.resolve(__dirname, 'korporativ/index.html'),
+        },
+      },
+    },
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),

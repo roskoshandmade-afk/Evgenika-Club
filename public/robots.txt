@@ -1,3 +1,5 @@
 User-agent: *
 Allow: /
+
+Host: https://evgenika-club.ru
 Sitemap: https://evgenika-club.ru/sitemap.xml

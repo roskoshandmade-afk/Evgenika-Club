@@ -26,6 +26,20 @@ import {
   Utensils,
   Home
 } from 'lucide-react';
+import {
+  NAV_PAGES,
+  PAGES_DATA,
+  type PageConfig,
+  type PageId,
+  type ProgramId
+} from './pagesData.ts';
+
+import logoGlassesImg from './assets/images/logo_two_wine_glasses_1795615021848.jpg';
+import heroGatheringImg from './assets/images/hero_candid_slavic_gathering_1795618221935.jpg';
+import cardWineCasinoImg from './assets/images/card_slavic_casino_1795618217600.jpg';
+import cardWineTastingImg from './assets/images/hero_candid_wine_gathering_1795613860686.jpg';
+import cardBlindTastingImg from './assets/images/candid_blind_tasting_1795613860333.jpg';
+import cardCeremonySommelierImg from './assets/images/card_slavic_sommelier_1795618224355.jpg';
 
 // --- Contact Constants ---
 const CONTACT_TELEGRAM_HANDLE = '@kulikovaevm';
@@ -34,18 +48,7 @@ const CONTACT_PHONE_DISPLAY = '+7 930 815 42 30';
 const CONTACT_PHONE_HREF = 'tel:+79308154230';
 const CONTACT_MAX_URL = 'https://max.ru/';
 
-// --- Asset Constants ---
-const LOGO_GLASSES_SRC = '/src/assets/images/logo_two_wine_glasses_1795615021848.jpg';
-const HERO_IMAGE_SRC = '/src/assets/images/hero_candid_slavic_gathering_1795618221935.jpg';
-
-const CARD_WINE_CASINO_SRC = '/src/assets/images/card_slavic_casino_1795618217600.jpg';
-const CARD_WINE_TASTING_SRC = '/src/assets/images/hero_candid_wine_gathering_1795613860686.jpg';
-const CARD_BLIND_TASTING_SRC = '/src/assets/images/candid_blind_tasting_1795613860333.jpg';
-const CARD_CEREMONY_SOMMELIER_SRC = '/src/assets/images/card_slavic_sommelier_1795618224355.jpg';
-
 // --- Programs Catalog (Exact 4 Programs & Pricing) ---
-export type ProgramId = 'wine-casino' | 'wine-tasting' | 'blind-tasting' | 'wine-ceremony';
-
 export interface ProgramItem {
   id: ProgramId;
   name: string;
@@ -65,7 +68,7 @@ const PROGRAMS: ProgramItem[] = [
     name: 'Винное казино',
     pricePerGuest: 3000,
     tag: 'Хит мероприятий',
-    image: CARD_WINE_CASINO_SRC,
+    image: cardWineCasinoImg,
     seoSubtitle: 'Винное казино в Крыму: Симферополь, Ялта, Севастополь',
     description:
       'Азартная игра на фирменном сукне со ставками на сорт винограда, страну, крепость и год урожая. Идеальные развлечения на корпоратив для взрослых 18+ в Крыму, новогодний вечер или необычный день рождения.',
@@ -82,7 +85,7 @@ const PROGRAMS: ProgramItem[] = [
     name: 'Винная дегустация',
     pricePerGuest: 2500,
     tag: 'Авторский сет',
-    image: CARD_WINE_TASTING_SRC,
+    image: cardWineTastingImg,
     seoSubtitle: 'Выездная дегустация вин: Крым, Ялта, Симферополь, Севастополь',
     description:
       'Выездная дегустация вин на вашей площадке с подобранной винной картой, правильной подачей и живыми историями о винодельнях. Формат для тёплого камерного вечера, делового ужина или праздника в кругу близких.',
@@ -99,7 +102,7 @@ const PROGRAMS: ProgramItem[] = [
     name: 'Слепая дегустация',
     pricePerGuest: 2500,
     tag: 'Классика сомелье',
-    image: CARD_BLIND_TASTING_SRC,
+    image: cardBlindTastingImg,
     seoSubtitle: 'Слепая дегустация вин на мероприятие',
     description:
       'Слепая дегустация вин на мероприятие для тех, кто хочет открыть свои рецепторы без подсказок этикетки. Гости исследуют цвет, аромат и послевкусие, сравнивая стили и терруары Старого и Нового Света.',
@@ -116,7 +119,7 @@ const PROGRAMS: ProgramItem[] = [
     name: 'Винная церемония / Выездной сомелье',
     pricePerGuest: 2500,
     tag: 'Торжественный формат',
-    image: CARD_CEREMONY_SOMMELIER_SRC,
+    image: cardCeremonySommelierImg,
     seoSubtitle: 'Винная церемония на праздник, свадьбу, девичник или юбилей',
     description:
       'Винная церемония на праздник, свадьбу, девичник или юбилей и работа выездного сомелье на корпоратив, день рождения или фуршет. Эстетичная подача, welcome-зона и персональное сопровождение гостей.',
@@ -127,51 +130,6 @@ const PROGRAMS: ProgramItem[] = [
     ],
     duration: '1,5–3 часа',
     guestsHint: 'любой формат события'
-  }
-];
-
-// --- FAQ Data (Synced 1:1 with FAQPage JSON-LD in index.html) ---
-const FAQ_ITEMS = [
-  {
-    question: 'Нужно ли гостям разбираться в вине для винного казино или слепой дегустации?',
-    answer:
-      'Совсем нет! Винное казино и слепая дегустация вин на мероприятие созданы так, чтобы увлекать и новичков, и ценителей. Правила объясняются за 3 минуты, а ведущий-сомелье деликатно ведёт гостей с понятными подсказками и без сложных терминов.'
-  },
-  {
-    question: 'Где проводится выездная дегустация вин и винное казино в Крыму?',
-    answer:
-      'Мы проводим выездную дегустацию вин и винное казино по всему Крыму: в Симферополе, Ялте, Севастополе и на Южном берегу Крыма. Программа легко организуется в ресторане, офисе, лофте, загородном доме, на вилле или на открытой террасе. Услуга «С выездом» оплачивается по договорённости в зависимости от локации.'
-  },
-  {
-    question: 'Как проходит слепая дегустация вин на мероприятие и чем она отличается от винного казино?',
-    answer:
-      'На слепой дегустации вин бутылки скрыты в непрозрачных чехлах, и гости вместе с сомелье исследуют цвет, аромат и вкус, угадывая сорт винограда, регион и стиль вина в камерном темпе. В винном казино добавляется азарт игры на сукне: участники делают ставки фишками и соревнуются за звание лучшего дегустатора вечера.'
-  },
-  {
-    question: 'Сколько стоит выездной сомелье на корпоратив, день рождения или праздник?',
-    answer:
-      'Стоимость зависит от выбранной программы и числа участников: «Винное казино» — 3 000 ₽ за гостя, «Винная дегустация», «Слепая дегустация» и «Винная церемония / Выездной сомелье» — 2 500 ₽ за гостя. Вы можете указать точное количество гостей в калькуляторе на сайте; выезд за пределы базовой локации оплачивается по договорённости.'
-  },
-  {
-    question: 'Подходит ли винная церемония на праздник, свадьбу, девичник или юбилей?',
-    answer:
-      'Да, винная церемония на праздник, свадьбу, девичник или юбилей — один из самых красивых форматов для welcome-зоны и торжественного начала вечера. Выездной сомелье сопровождает подачу игристых и тихих вин, рассказывает истории напитков, подбирает гастрономические пары и создаёт элегантную атмосферу для гостей 18+.'
-  },
-  {
-    question:
-      'Можно ли заказать интерактив на новогодний корпоратив в ресторане или офисе и корпоратив на Новый год для компании?',
-    answer:
-      'Конечно! Мы проводим корпоратив на Новый год для компании и привозим всё необходимое для интерактива на новогодний корпоратив в ресторане или офисе: игровое сукно, фишки, слепые чехлы, профессиональные бокалы и продуманную винную карту. Это интеллигентные развлечения на корпоратив для взрослых 18+ в Крыму и деликатная организация праздников для взрослых, которые вовлекают и небольшую команду, и крупный коллектив.'
-  },
-  {
-    question: 'Как организовать необычный день рождения в Крыму — в Ялте, Севастополе или Симферополе?',
-    answer:
-      'Чтобы провести необычный день рождения в Крыму, Ялте, Севастополе или Симферополе, достаточно выбрать любимый формат — винное казино, винную или слепую дегустацию либо работу выездного сомелье — и площадку. Организация праздников для взрослых строится вокруг вкусов именинника и ваших гостей.'
-  },
-  {
-    question: 'Сколько длится программа и как забронировать дату?',
-    answer:
-      'Стандартная программа длится от 1,5 до 2 часов и гибко встраивается в тайминг банкета, фуршета или корпоратива. Для бронирования выберите программу и число гостей в калькуляторе, скопируйте готовый запрос и отправьте его в Telegram @kulikovaevm, в MAX или по телефону +7 930 815 42 30.'
   }
 ];
 
@@ -195,14 +153,16 @@ type EventDraft = {
 
 const STORAGE_KEY = 'evgenika_calc_draft_v5';
 
-const DEFAULT_DRAFT: EventDraft = {
-  programId: 'wine-casino',
-  occasion: 'Корпоратив / Тимбилдинг',
-  guests: 10,
-  withTravel: true,
-  date: '',
-  location: 'Крым, Симферополь, Севастополь, Ялта'
-};
+function getDefaultDraft(page: PageConfig): EventDraft {
+  return {
+    programId: page.defaultProgramId,
+    occasion: page.defaultOccasion,
+    guests: 10,
+    withTravel: true,
+    date: '',
+    location: page.defaultLocation
+  };
+}
 
 function getProgramById(programId: ProgramId): ProgramItem {
   return PROGRAMS.find((p) => p.id === programId) || PROGRAMS[0];
@@ -212,32 +172,33 @@ function formatRub(amount: number): string {
   return `${amount.toLocaleString('ru-RU')} ₽`;
 }
 
-function loadSavedDraft(): EventDraft {
+function loadSavedDraft(page: PageConfig): EventDraft {
+  const fallback = getDefaultDraft(page);
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
-    if (!raw) return DEFAULT_DRAFT;
+    if (!raw) return fallback;
     const parsed = JSON.parse(raw);
     const validProgramIds: ProgramId[] = ['wine-casino', 'wine-tasting', 'blind-tasting', 'wine-ceremony'];
     const programId: ProgramId = validProgramIds.includes(parsed.programId)
       ? parsed.programId
-      : DEFAULT_DRAFT.programId;
+      : fallback.programId;
     const parsedGuests = Number(parsed.guests);
     const guests =
-      Number.isFinite(parsedGuests) && parsedGuests >= 1 ? Math.min(300, Math.round(parsedGuests)) : DEFAULT_DRAFT.guests;
+      Number.isFinite(parsedGuests) && parsedGuests >= 1 ? Math.min(300, Math.round(parsedGuests)) : fallback.guests;
 
     return {
       programId,
-      occasion: typeof parsed.occasion === 'string' && parsed.occasion ? parsed.occasion : DEFAULT_DRAFT.occasion,
+      occasion: typeof parsed.occasion === 'string' && parsed.occasion ? parsed.occasion : fallback.occasion,
       guests,
-      withTravel: typeof parsed.withTravel === 'boolean' ? parsed.withTravel : DEFAULT_DRAFT.withTravel,
+      withTravel: typeof parsed.withTravel === 'boolean' ? parsed.withTravel : fallback.withTravel,
       date: typeof parsed.date === 'string' ? parsed.date : '',
       location:
         typeof parsed.location === 'string' && parsed.location.trim()
           ? parsed.location
-          : DEFAULT_DRAFT.location
+          : fallback.location
     };
   } catch {
-    return DEFAULT_DRAFT;
+    return fallback;
   }
 }
 
@@ -246,7 +207,7 @@ export function buildBookingMessage(draft: EventDraft): string {
   const safeGuests = Math.max(1, draft.guests || 1);
   const estimatedTotal = safeGuests * program.pricePerGuest;
   const cleanDate = draft.date ? draft.date : 'уточняется';
-  const cleanLocation = draft.location.trim() ? draft.location.trim() : DEFAULT_DRAFT.location;
+  const cleanLocation = draft.location.trim() ? draft.location.trim() : LOCATION_OPTIONS[0];
   const travelLine = draft.withTravel
     ? 'С выездом (Выезд оплачивается по договорённости)'
     : 'Без выезда / уточнить площадку';
@@ -265,8 +226,10 @@ export function buildBookingMessage(draft: EventDraft): string {
   ].join('\n');
 }
 
-export default function App() {
-  const [draft, setDraft] = useState<EventDraft>(loadSavedDraft);
+export default function App({ pageId = 'home' }: { pageId?: PageId }) {
+  const page = PAGES_DATA[pageId] || PAGES_DATA.home;
+
+  const [draft, setDraft] = useState<EventDraft>(() => loadSavedDraft(page));
   const [proposalModalOpen, setProposalModalOpen] = useState(false);
   const [ageVerified, setAgeVerified] = useState<boolean>(() => {
     try {
@@ -286,7 +249,7 @@ export default function App() {
     }
   }, [draft]);
 
-  // Support legacy #/formats link gracefully by scrolling to programs section
+  // Support legacy #/formats hash link gracefully by scrolling to programs section
   useEffect(() => {
     const handleHash = () => {
       if (window.location.hash.startsWith('#/formats')) {
@@ -317,6 +280,12 @@ export default function App() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const venueIcons = [
+    <Utensils key="utensils" className="w-5 h-5 text-[#D4B07A]" />,
+    <Building2 key="building" className="w-5 h-5 text-[#D4B07A]" />,
+    <Home key="home" className="w-5 h-5 text-[#D4B07A]" />
+  ];
+
   return (
     <div className="min-h-screen flex flex-col wine-club-canvas text-[#1E1B18] antialiased selection:bg-[#6B1D2F] selection:text-[#FAF6F0]">
       {!ageVerified && (
@@ -325,6 +294,7 @@ export default function App() {
       {under18Blocked && <Under18Modal onBack={() => setUnder18Blocked(false)} />}
 
       <StickyHeader
+        currentPageId={page.id}
         onScrollTo={scrollToSection}
         onOpenProposal={() => setProposalModalOpen(true)}
       />
@@ -339,13 +309,13 @@ export default function App() {
             <div className="lg:col-span-7 flex flex-col gap-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#B8925A]/15 text-[#6B1D2F] text-xs font-semibold tracking-wide w-fit border border-[#B8925A]/30">
                 <Sparkles className="w-3.5 h-3.5 text-[#B8925A]" />
-                <span>Выездной винный клуб в Крыму • 18+</span>
+                <span>{page.badge}</span>
               </div>
-              <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#1E1B18] leading-[1.15]">
-                Винное казино, выездная дегустация вин и выездной сомелье в Крыму
+              <h1 className="font-serif text-3xl sm:text-5xl lg:text-[3.35rem] font-bold tracking-tight text-[#1E1B18] leading-[1.15]">
+                {page.h1}
               </h1>
               <p className="text-base sm:text-lg text-[#1E1B18]/85 max-w-2xl leading-relaxed font-normal">
-                Проводим винное казино, слепую дегустацию вин и винные церемонии в Симферополе, Ялте, Севастополе и по всему Крыму. Разбираться в вине не нужно — всё проходит легко, азартно и со вкусом в ресторане, офисе или на вашей площадке.
+                {page.heroSubtitle}
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-2">
                 <button
@@ -381,16 +351,14 @@ export default function App() {
             <div className="lg:col-span-5 relative">
               <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-[#6B1D2F]/20 bg-[#F3ECE1] aspect-[4/3] group">
                 <SafeImage
-                  src={HERO_IMAGE_SRC}
-                  alt="Винное казино и выездная дегустация вин в Крыму с Evgenika Club"
+                  src={heroGatheringImg}
+                  alt={page.heroAlt}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                   title="Evgenika Club — Винное казино и дегустации в Крыму"
                   priority={true}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent flex items-end p-6 pointer-events-none">
-                  <span className="text-[#FAF6F0] text-sm font-medium tracking-wide">
-                    Симферополь • Ялта • Севастополь — выезд на любую площадку
-                  </span>
+                  <span className="text-[#FAF6F0] text-sm font-medium tracking-wide">{page.heroCaption}</span>
                 </div>
               </div>
             </div>
@@ -404,11 +372,9 @@ export default function App() {
                   Программы и цены
                 </span>
                 <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1B18] mt-2">
-                  Винное казино, выездная и слепая дегустация вин, выездной сомелье
+                  {page.programsTitle}
                 </h2>
-                <p className="text-sm sm:text-base text-[#1E1B18]/75 mt-2">
-                  Четыре продуманных формата под любой повод: от азартного винного казино до торжественной винной церемонии. Прозрачная стоимость за гостя, выезд оплачивается по договорённости.
-                </p>
+                <p className="text-sm sm:text-base text-[#1E1B18]/75 mt-2">{page.programsSubtitle}</p>
               </div>
               <button
                 onClick={() => scrollToSection('calculator-section')}
@@ -431,7 +397,7 @@ export default function App() {
             </div>
           </section>
 
-          {/* 3. Occasions & Venues Strip in Merlot-Espresso (#221418) */}
+          {/* 3. Occasions & Local Venues Strip in Merlot-Espresso (#221418) */}
           <section
             id="occasions-section"
             className="bg-[#221418] text-[#FAF6F0] py-16 sm:py-20 px-4 sm:px-8 border-y border-[#B8925A]/20 scroll-mt-20"
@@ -452,79 +418,84 @@ export default function App() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 <OccasionCard
                   title="Интерактив на новогодний корпоратив в ресторане или офисе"
-                  desc="Проводим корпоратив на Новый год для компании: привезём игровое сукно, бокалы и подборку вин прямо в офис или банкетный зал. Яркие развлечения на корпоратив для взрослых 18+ в Крыму."
+                  desc="Проводим корпоратив на Новый год для компании: привезём игровое сукно, бокалы и подборку вин прямо в офис или банкетный зал."
                   icon={<Users className="w-6 h-6 text-[#D4B07A]" />}
+                  href="/korporativ/"
+                  linkLabel="Подробнее о корпоративе"
                 />
                 <OccasionCard
                   title="Необычный день рождения в Крыму: Ялта, Севастополь, Симферополь"
                   desc="Запоминающийся праздник с винным казино или слепой дегустацией. Выездной сомелье на день рождения подберёт вина по вкусу именинника."
                   icon={<Sparkles className="w-6 h-6 text-[#D4B07A]" />}
+                  href="/simferopol/"
+                  linkLabel="Симферополь и Крым"
                 />
                 <OccasionCard
                   title="Винная церемония на праздник, свадьбу, девичник или юбилей"
                   desc="Элегантная welcome-зона, эффектная подача игристых и тихих вин и деликатное сопровождение гостей на свадьбе, девичнике или юбилее."
                   icon={<Wine className="w-6 h-6 text-[#D4B07A]" />}
+                  href="/yalta/"
+                  linkLabel="Ялта и ЮБК"
                 />
                 <OccasionCard
-                  title="Выездной сомелье на корпоратив и организация праздников для взрослых"
-                  desc="Деловые встречи, клиентские вечера и частные дегустации для узкого круга. Интеллигентный досуг, который сближает гостей с первых минут."
+                  title="Выездной сомелье на корпоратив и слепая дегустация вин"
+                  desc="Деловые встречи, клиентские вечера и частные дегустации для узкого круга. Интеллигентный досуг, который сближает гостей."
                   icon={<Star className="w-6 h-6 text-[#D4B07A]" />}
+                  href="/vyezdnoy-somele/"
+                  linkLabel="Услуги выездного сомелье"
                 />
               </div>
 
-              {/* Venues & Geography Sub-block */}
+              {/* Page-Specific Local Venues & Geography Sub-block */}
               <div className="rounded-3xl bg-[#2C1A20] border border-[#B8925A]/30 p-6 sm:p-8 flex flex-col gap-6">
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-[#B8925A]/20 pb-5">
                   <div>
                     <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">
-                      География и площадки
+                      {page.localEyebrow}
                     </span>
                     <h3 className="font-serif text-xl sm:text-2xl font-bold text-[#FAF6F0] mt-1">
-                      Выездная дегустация вин: Крым, Симферополь, Ялта, Севастополь
+                      {page.localTitle}
                     </h3>
+                    <p className="text-sm text-[#FAF6F0]/75 mt-1.5 max-w-3xl">{page.localSubtitle}</p>
                   </div>
-                  <div className="inline-flex items-center gap-2 text-xs font-medium text-[#D4B07A] bg-[#221418] px-4 py-2 rounded-full border border-[#B8925A]/30 w-fit">
+                  <div className="inline-flex items-center gap-2 text-xs font-medium text-[#D4B07A] bg-[#221418] px-4 py-2 rounded-full border border-[#B8925A]/30 w-fit shrink-0">
                     <MapPin className="w-4 h-4 shrink-0" />
                     <span>Выезд оплачивается по договорённости</span>
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-[#FAF6F0]/80">
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#FAF6F0]/10 flex items-center justify-center shrink-0">
-                      <Utensils className="w-5 h-5 text-[#D4B07A]" />
+                  {page.localHighlights.map((item, idx) => (
+                    <div key={item.title} className="flex items-start gap-3">
+                      <div className="w-10 h-10 rounded-xl bg-[#FAF6F0]/10 flex items-center justify-center shrink-0">
+                        {venueIcons[idx]}
+                      </div>
+                      <div>
+                        <h4 className="font-serif text-base font-bold text-[#FAF6F0]">{item.title}</h4>
+                        <p className="mt-1 leading-relaxed">{item.desc}</p>
+                      </div>
                     </div>
-                    <div>
-                      <h4 className="font-serif text-base font-bold text-[#FAF6F0]">В ресторане или банкетном зале</h4>
-                      <p className="mt-1 leading-relaxed">
-                        Органично встраиваем винное казино или слепую дегустацию в программу банкета, новогоднего корпоратива или юбилея.
-                      </p>
-                    </div>
-                  </div>
+                  ))}
+                </div>
 
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#FAF6F0]/10 flex items-center justify-center shrink-0">
-                      <Building2 className="w-5 h-5 text-[#D4B07A]" />
-                    </div>
-                    <div>
-                      <h4 className="font-serif text-base font-bold text-[#FAF6F0]">В офисе или переговорной</h4>
-                      <p className="mt-1 leading-relaxed">
-                        Превращаем офисное пространство в уютный дегустационный зал — привозим бокалы, реквизит и берём логистику на себя.
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-[#FAF6F0]/10 flex items-center justify-center shrink-0">
-                      <Home className="w-5 h-5 text-[#D4B07A]" />
-                    </div>
-                    <div>
-                      <h4 className="font-serif text-base font-bold text-[#FAF6F0]">На вилле, в лофте или за городом</h4>
-                      <p className="mt-1 leading-relaxed">
-                        Выезжаем в Ялту, Севастополь, Симферополь и на ЮБК для камерных праздников, свадебных ужинов и дней рождения.
-                      </p>
-                    </div>
-                  </div>
+                {/* Internal Cross-Links Strip */}
+                <div className="pt-4 border-t border-[#B8925A]/20 flex flex-wrap items-center gap-2.5 text-xs">
+                  <span className="text-[#D4B07A] font-semibold uppercase tracking-wider mr-1">
+                    Города и направления:
+                  </span>
+                  {NAV_PAGES.map((navItem) => (
+                    <a
+                      key={navItem.id}
+                      href={navItem.path}
+                      className={`px-3.5 py-1.5 rounded-full border transition-colors ${
+                        navItem.id === page.id
+                          ? 'bg-[#B8925A] text-[#221418] border-[#B8925A] font-bold'
+                          : 'bg-[#221418] text-[#FAF6F0]/85 border-[#B8925A]/30 hover:border-[#D4B07A] hover:text-white'
+                      }`}
+                    >
+                      {navItem.navLabel}
+                    </a>
+                  ))}
                 </div>
               </div>
             </div>
@@ -542,12 +513,12 @@ export default function App() {
           {/* 5. What Is Included */}
           <ProgramIncludedSection />
 
-          {/* 6. Expanded SEO FAQ Section (Synced with FAQPage JSON-LD) */}
-          <FaqSection />
+          {/* 6. Page-Specific SEO FAQ Section (Synced with FAQPage JSON-LD) */}
+          <FaqSection title={page.faqTitle} subtitle={page.faqSubtitle} items={page.faqItems} />
         </div>
       </main>
 
-      <Footer onScrollTo={scrollToSection} />
+      <Footer currentPageId={page.id} onScrollTo={scrollToSection} />
 
       {proposalModalOpen && (
         <ProposalModal draft={draft} onClose={() => setProposalModalOpen(false)} />
@@ -658,31 +629,30 @@ function SafeImage({
   );
 }
 
-// --- Sticky Header ---
+// --- Sticky Header with Multi-Page Links ---
 function StickyHeader({
+  currentPageId,
   onScrollTo,
   onOpenProposal
 }: {
+  currentPageId: PageId;
   onScrollTo: (id: string) => void;
   onOpenProposal: () => void;
 }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const handleNavClick = (id: string) => {
+  const handleScrollClick = (id: string) => {
     setMobileMenuOpen(false);
     onScrollTo(id);
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#6B1D2F]/15 px-4 sm:px-8 py-3.5 transition-all">
-      <div className="max-w-7xl mx-auto flex items-center justify-between gap-4">
-        <button
-          onClick={() => handleNavClick('top')}
-          className="flex items-center gap-3 text-left group focus:outline-none"
-        >
+    <header className="sticky top-0 z-40 bg-[#FAF6F0]/95 backdrop-blur-md border-b border-[#6B1D2F]/15 px-4 sm:px-6 py-3 transition-all">
+      <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
+        <a href="/" className="flex items-center gap-3 text-left group focus:outline-none shrink-0">
           <div className="w-11 h-11 rounded-full overflow-hidden border border-[#B8925A]/40 shrink-0 bg-[#F3ECE1] p-0.5 flex items-center justify-center shadow-sm">
             <SafeImage
-              src={LOGO_GLASSES_SRC}
+              src={logoGlassesImg}
               alt="Логотип Evgenika Club — два бокала вина"
               className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-transform"
               title="Evgenika Club"
@@ -694,109 +664,100 @@ function StickyHeader({
               Evgenika Club
             </span>
             <span className="block text-[10px] sm:text-[11px] tracking-wider uppercase text-[#B8925A] font-medium leading-none mt-0.5">
-              Винное казино и дегустации • Крым
+              Винное казино • Крым
             </span>
           </div>
-        </button>
+        </a>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#1E1B18]">
-          <button
-            onClick={() => handleNavClick('programs-section')}
-            className="hover:text-[#6B1D2F] transition-colors py-1"
-          >
-            Программы и цены
-          </button>
-          <button
-            onClick={() => handleNavClick('occasions-section')}
-            className="hover:text-[#6B1D2F] transition-colors py-1"
-          >
-            Поводы и площадки
-          </button>
-          <button
-            onClick={() => handleNavClick('calculator-section')}
-            className="hover:text-[#6B1D2F] transition-colors py-1"
-          >
-            Калькулятор
-          </button>
-          <button
-            onClick={() => handleNavClick('faq')}
-            className="hover:text-[#6B1D2F] transition-colors py-1"
-          >
-            Вопросы и ответы
-          </button>
+        {/* Desktop Multi-Page Navigation */}
+        <nav aria-label="Разделы сайта" className="hidden lg:flex items-center gap-5 text-xs xl:text-sm font-medium text-[#1E1B18]">
+          {NAV_PAGES.map((item) => {
+            const isActive = item.id === currentPageId;
+            return (
+              <a
+                key={item.id}
+                href={item.path}
+                aria-current={isActive ? 'page' : undefined}
+                className={`py-1 transition-colors relative whitespace-nowrap ${
+                  isActive ? 'text-[#6B1D2F] font-semibold' : 'hover:text-[#6B1D2F]'
+                }`}
+              >
+                {item.navLabel}
+                {isActive && (
+                  <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#6B1D2F] rounded-full" />
+                )}
+              </a>
+            );
+          })}
         </nav>
 
         {/* CTA Buttons */}
-        <div className="hidden sm:flex items-center gap-3">
+        <div className="hidden sm:flex items-center gap-2.5 shrink-0">
           <button
             onClick={onOpenProposal}
-            className="px-4 py-2.5 rounded-full border border-[#6B1D2F]/30 text-[#6B1D2F] text-xs sm:text-sm font-semibold hover:bg-[#6B1D2F]/8 transition-all flex items-center gap-1.5 whitespace-nowrap bg-[#F3ECE1]"
+            className="px-3.5 py-2 rounded-full border border-[#6B1D2F]/30 text-[#6B1D2F] text-xs font-semibold hover:bg-[#6B1D2F]/8 transition-all flex items-center gap-1.5 whitespace-nowrap bg-[#F3ECE1]"
           >
-            <FileText className="w-4 h-4" />
-            <span>Коммерческое КП</span>
+            <FileText className="w-3.5 h-3.5" />
+            <span>КП</span>
           </button>
           <button
-            onClick={() => handleNavClick('calculator-section')}
-            className="px-5 py-2.5 rounded-full bg-[#6B1D2F] text-[#FAF6F0] text-xs sm:text-sm font-semibold hover:bg-[#4A1220] transition-all shadow-sm hover:shadow active:scale-95 whitespace-nowrap"
+            onClick={() => handleScrollClick('calculator-section')}
+            className="px-4 py-2 rounded-full bg-[#6B1D2F] text-[#FAF6F0] text-xs font-semibold hover:bg-[#4A1220] transition-all shadow-sm hover:shadow active:scale-95 whitespace-nowrap"
           >
             Рассчитать вечер
           </button>
         </div>
 
-        {/* Mobile menu button */}
+        {/* Mobile / Tablet menu button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-[#6B1D2F] focus:outline-none"
+          className="lg:hidden p-2 text-[#6B1D2F] focus:outline-none"
           aria-label="Меню"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
-      {/* Mobile Menu Dropdown */}
+      {/* Mobile / Tablet Menu Dropdown */}
       {mobileMenuOpen && (
-        <div className="md:hidden absolute top-full left-0 w-full bg-[#FAF6F0] border-b border-[#6B1D2F]/15 px-6 py-6 shadow-lg flex flex-col gap-4 animate-fadeIn">
-          <button
-            onClick={() => handleNavClick('programs-section')}
-            className="text-left text-base font-medium py-1.5 text-[#1E1B18]"
-          >
-            Программы и цены
-          </button>
-          <button
-            onClick={() => handleNavClick('occasions-section')}
-            className="text-left text-base font-medium py-1.5 text-[#1E1B18]"
-          >
-            Поводы и площадки
-          </button>
-          <button
-            onClick={() => handleNavClick('calculator-section')}
-            className="text-left text-base font-medium py-1.5 text-[#1E1B18]"
-          >
-            Калькулятор вечера
-          </button>
-          <button
-            onClick={() => handleNavClick('faq')}
-            className="text-left text-base font-medium py-1.5 text-[#1E1B18]"
-          >
-            Вопросы и ответы
-          </button>
-          <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenProposal();
-            }}
-            className="w-full py-3 rounded-full border border-[#6B1D2F]/30 text-[#6B1D2F] text-sm font-semibold text-center flex items-center justify-center gap-2 bg-[#F3ECE1]"
-          >
-            <FileText className="w-4 h-4" />
-            <span>Коммерческое предложение (КП)</span>
-          </button>
-          <button
-            onClick={() => handleNavClick('calculator-section')}
-            className="w-full py-3 rounded-full bg-[#6B1D2F] text-[#FAF6F0] text-sm font-semibold text-center shadow-sm"
-          >
-            Рассчитать вечер
-          </button>
+        <div className="lg:hidden absolute top-full left-0 w-full bg-[#FAF6F0] border-b border-[#6B1D2F]/15 px-6 py-6 shadow-lg flex flex-col gap-3 animate-fadeIn">
+          <span className="text-[11px] uppercase tracking-wider text-[#B8925A] font-bold">
+            Города и направления
+          </span>
+          {NAV_PAGES.map((item) => {
+            const isActive = item.id === currentPageId;
+            return (
+              <a
+                key={item.id}
+                href={item.path}
+                onClick={() => setMobileMenuOpen(false)}
+                aria-current={isActive ? 'page' : undefined}
+                className={`text-left text-base py-1.5 ${
+                  isActive ? 'text-[#6B1D2F] font-bold' : 'text-[#1E1B18] font-medium'
+                }`}
+              >
+                {item.footerLabel}
+              </a>
+            );
+          })}
+          <div className="border-t border-[#6B1D2F]/15 pt-3 flex flex-col gap-3">
+            <button
+              onClick={() => {
+                setMobileMenuOpen(false);
+                onOpenProposal();
+              }}
+              className="w-full py-3 rounded-full border border-[#6B1D2F]/30 text-[#6B1D2F] text-sm font-semibold text-center flex items-center justify-center gap-2 bg-[#F3ECE1]"
+            >
+              <FileText className="w-4 h-4" />
+              <span>Коммерческое предложение (КП)</span>
+            </button>
+            <button
+              onClick={() => handleScrollClick('calculator-section')}
+              className="w-full py-3 rounded-full bg-[#6B1D2F] text-[#FAF6F0] text-sm font-semibold text-center shadow-sm"
+            >
+              Рассчитать вечер
+            </button>
+          </div>
         </div>
       )}
     </header>
@@ -879,14 +840,33 @@ function ProgramCard({
   );
 }
 
-function OccasionCard({ title, desc, icon }: { title: string; desc: string; icon: React.ReactNode }) {
+function OccasionCard({
+  title,
+  desc,
+  icon,
+  href,
+  linkLabel
+}: {
+  title: string;
+  desc: string;
+  icon: React.ReactNode;
+  href: string;
+  linkLabel: string;
+}) {
   return (
-    <div className="p-6 rounded-2xl bg-[#2C1A20] border border-[#B8925A]/30 flex flex-col gap-4 hover:border-[#B8925A]/60 transition-colors shadow-sm">
-      <div className="w-12 h-12 rounded-xl bg-[#FAF6F0]/10 flex items-center justify-center">
-        {icon}
+    <div className="p-6 rounded-2xl bg-[#2C1A20] border border-[#B8925A]/30 flex flex-col justify-between gap-4 hover:border-[#B8925A]/60 transition-colors shadow-sm">
+      <div className="flex flex-col gap-4">
+        <div className="w-12 h-12 rounded-xl bg-[#FAF6F0]/10 flex items-center justify-center">{icon}</div>
+        <h3 className="font-serif text-lg sm:text-xl font-bold text-[#FAF6F0] leading-snug">{title}</h3>
+        <p className="text-sm text-[#FAF6F0]/75 leading-relaxed">{desc}</p>
       </div>
-      <h3 className="font-serif text-lg sm:text-xl font-bold text-[#FAF6F0] leading-snug">{title}</h3>
-      <p className="text-sm text-[#FAF6F0]/75 leading-relaxed">{desc}</p>
+      <a
+        href={href}
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#D4B07A] hover:text-[#FAF6F0] transition-colors pt-2"
+      >
+        <span>{linkLabel}</span>
+        <ArrowRight className="w-3.5 h-3.5" />
+      </a>
     </div>
   );
 }
@@ -1219,7 +1199,7 @@ function ProposalModal({ draft, onClose }: { draft: EventDraft; onClose: () => v
           <div className="flex items-center gap-4">
             <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-[#B8925A] shrink-0 bg-[#F3ECE1] p-0.5 shadow-sm flex items-center justify-center">
               <SafeImage
-                src={LOGO_GLASSES_SRC}
+                src={logoGlassesImg}
                 alt="Эмблема винного клуба Evgenika Club"
                 className="w-full h-full object-cover rounded-full"
                 title="Evgenika Club"
@@ -1388,7 +1368,7 @@ function ProgramIncludedSection() {
             desc="Дегустационные бокалы правильной формы и сервировка зоны для каждого участника мероприятия."
           />
           <CheckItem
-            title="Игровое сукно и реквизит"
+            title="Игровое сукно и аксессуары"
             desc="Поле для винного казино, фишки, слепые чехлы для бутылок, дегустационные листы и ароматические подсказки."
           />
           <CheckItem
@@ -1409,22 +1389,26 @@ function ProgramIncludedSection() {
   );
 }
 
-// --- Expanded SEO FAQ Section ---
-function FaqSection() {
+// --- Page-Specific SEO FAQ Section ---
+function FaqSection({
+  title,
+  subtitle,
+  items
+}: {
+  title: string;
+  subtitle: string;
+  items: { question: string; answer: string }[];
+}) {
   return (
     <section id="faq" className="max-w-4xl mx-auto px-4 sm:px-8 w-full flex flex-col gap-10 pt-4 scroll-mt-24">
       <div className="text-center">
         <span className="text-xs uppercase tracking-widest text-[#B8925A] font-semibold">Ответы на вопросы</span>
-        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1B18] mt-2">
-          Частые вопросы о винном казино, выездной дегустации вин и работе сомелье в Крыму
-        </h2>
-        <p className="text-sm text-[#1E1B18]/75 mt-2">
-          Всё, что важно знать перед бронированием праздника в Симферополе, Ялте или Севастополе.
-        </p>
+        <h2 className="font-serif text-3xl sm:text-4xl font-bold text-[#1E1B18] mt-2">{title}</h2>
+        <p className="text-sm text-[#1E1B18]/75 mt-2">{subtitle}</p>
       </div>
 
       <div className="flex flex-col gap-4">
-        {FAQ_ITEMS.map((item, idx) => (
+        {items.map((item, idx) => (
           <FaqItem key={item.question} question={item.question} answer={item.answer} defaultOpen={idx < 2} />
         ))}
       </div>
@@ -1485,31 +1469,49 @@ function FaqItem({
   );
 }
 
-// --- Footer ---
-function Footer({ onScrollTo }: { onScrollTo: (id: string) => void }) {
+// --- Footer with Full Multi-Page Links ---
+function Footer({ currentPageId, onScrollTo }: { currentPageId: PageId; onScrollTo: (id: string) => void }) {
   return (
     <footer className="bg-[#221418] text-[#FAF6F0] pt-16 pb-12 px-4 sm:px-8 border-t border-[#B8925A]/20 mt-auto print:hidden">
       <div className="max-w-7xl mx-auto flex flex-col gap-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          <div className="md:col-span-5 flex flex-col gap-4">
-            <div className="flex items-center gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-8 items-start">
+          <div className="lg:col-span-4 flex flex-col gap-4">
+            <a href="/" className="flex items-center gap-3 w-fit">
               <div className="w-11 h-11 rounded-full overflow-hidden border border-[#B8925A]/40 shrink-0 bg-[#F3ECE1] p-0.5 flex items-center justify-center">
                 <SafeImage
-                  src={LOGO_GLASSES_SRC}
+                  src={logoGlassesImg}
                   alt="Эмблема Evgenika Club — выездной винный клуб в Крыму"
                   className="w-full h-full object-cover rounded-full"
                   title="Evgenika Club"
                 />
               </div>
               <span className="font-serif text-2xl font-bold tracking-tight text-[#FAF6F0]">Evgenika Club</span>
-            </div>
+            </a>
             <p className="text-sm text-[#FAF6F0]/75 max-w-md leading-relaxed">
               Выездное винное казино в Крыму, выездная и слепая дегустация вин, винная церемония и выездной сомелье на корпоратив, свадьбу, юбилей и день рождения в Симферополе, Ялте и Севастополе.
             </p>
           </div>
 
-          <div className="md:col-span-3 flex flex-col gap-3">
-            <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">Навигация</span>
+          <div className="lg:col-span-3 flex flex-col gap-2.5">
+            <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">Города и форматы</span>
+            {NAV_PAGES.map((item) => (
+              <a
+                key={item.id}
+                href={item.path}
+                aria-current={item.id === currentPageId ? 'page' : undefined}
+                className={`text-sm transition-colors ${
+                  item.id === currentPageId
+                    ? 'text-[#D4B07A] font-semibold'
+                    : 'text-[#FAF6F0]/80 hover:text-white'
+                }`}
+              >
+                {item.footerLabel}
+              </a>
+            ))}
+          </div>
+
+          <div className="lg:col-span-2 flex flex-col gap-2.5">
+            <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">На странице</span>
             <button
               onClick={() => onScrollTo('programs-section')}
               className="text-left text-sm text-[#FAF6F0]/80 hover:text-white transition-colors"
@@ -1536,7 +1538,7 @@ function Footer({ onScrollTo }: { onScrollTo: (id: string) => void }) {
             </button>
           </div>
 
-          <div className="md:col-span-4 flex flex-col gap-3">
+          <div className="lg:col-span-3 flex flex-col gap-3">
             <span className="text-xs uppercase tracking-widest text-[#D4B07A] font-semibold">Контакты и бронь</span>
             <span className="text-sm text-[#FAF6F0]/80">
               Республика Крым: Симферополь, Ялта, Севастополь и ЮБК
@@ -1548,7 +1550,7 @@ function Footer({ onScrollTo }: { onScrollTo: (id: string) => void }) {
               <PhoneCall className="w-4 h-4 text-[#D4B07A]" />
               <span>{CONTACT_PHONE_DISPLAY}</span>
             </a>
-            <div className="flex flex-wrap items-center gap-4 text-sm pt-1">
+            <div className="flex flex-col gap-1.5 text-sm pt-1">
               <a
                 href={CONTACT_TELEGRAM_URL}
                 target="_blank"

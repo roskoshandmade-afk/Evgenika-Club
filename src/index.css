@@ -40,7 +40,7 @@
   background-color: #FAF6F0;
   background-image: 
     linear-gradient(to bottom, rgba(250, 246, 240, 0.93), rgba(250, 246, 240, 0.95)),
-    url('/src/assets/images/hero_candid_wine_gathering_1795613860686.jpg');
+    url('./assets/images/hero_candid_wine_gathering_1795613860686.jpg');
   background-size: cover;
   background-position: center;
   background-attachment: fixed;
