@@ -362,9 +362,15 @@ const ROUTES = [
 ];
 
 function extractBuiltAssetTags(baseHtml) {
-  const scriptMatches = baseHtml.match(/<script\b[^>]*type="module"[^>]*><\/script>/gi) || [];
-  const preloadMatches = baseHtml.match(/<link\b[^>]*rel="modulepreload"[^>]*>/gi) || [];
-  const styleMatches = baseHtml.match(/<link\b[^>]*rel="stylesheet"[^>]*>/gi) || [];
+  const scriptMatches = (baseHtml.match(/<script\b[^>]*type="module"[^>]*><\/script>/gi) || []).filter((tag) =>
+    /src="\/assets\//i.test(tag)
+  );
+  const preloadMatches = (baseHtml.match(/<link\b[^>]*rel="modulepreload"[^>]*>/gi) || []).filter((tag) =>
+    /href="\/assets\//i.test(tag)
+  );
+  const styleMatches = (baseHtml.match(/<link\b[^>]*rel="stylesheet"[^>]*>/gi) || []).filter((tag) =>
+    /href="\/assets\//i.test(tag)
+  );
   if (scriptMatches.length === 0) {
     throw new Error('Static HTML generator: could not find Vite module script tag in dist/index.html');
   }
@@ -416,6 +422,8 @@ function renderRouteHtml(route, ogImageUrl, headAssetTags, bodyScriptTags) {
     }))
   };
 
+  const extraHeadBlock = headAssetTags ? `\n    ${headAssetTags}` : '';
+
   return `<!doctype html>
 <html lang="ru" class="scroll-smooth">
   <head>
@@ -462,8 +470,7 @@ ${JSON.stringify(faqJsonLd, null, 2)}
 
         ym(${YANDEX_METRICA_ID}, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
     </script>
-    <!-- /Yandex.Metrika counter -->
-    ${headAssetTags}
+    <!-- /Yandex.Metrika counter -->${extraHeadBlock}
   </head>
   <body>
     <!-- Yandex.Metrika noscript -->
@@ -502,6 +509,7 @@ export function generateDistPages(distDir = DIST_DIR) {
   const seenTitles = new Set();
   const seenDescriptions = new Set();
   const seenCanonicals = new Set();
+  const seenDataPages = new Set();
   const seenH1s = new Set();
 
   for (const route of ROUTES) {
@@ -528,10 +536,21 @@ export function generateDistPages(distDir = DIST_DIR) {
       throw new Error(`Static HTML verification failed for ${route.outFile}`);
     }
 
+    if (route.id !== 'home') {
+      if (
+        html.includes('data-page="home"') ||
+        html.includes(`<link rel="canonical" href="${SITE_ORIGIN}/"`) ||
+        html.includes(`<meta property="og:url" content="${SITE_ORIGIN}/"`)
+      ) {
+        throw new Error(`Homepage metadata leaked into subpage ${route.outFile}`);
+      }
+    }
+
     if (
       seenTitles.has(checkTitle) ||
       seenDescriptions.has(checkDesc) ||
       seenCanonicals.has(checkCanonical) ||
+      seenDataPages.has(checkDataPage) ||
       seenH1s.has(checkH1)
     ) {
       throw new Error(`Duplicate metadata detected on ${route.outFile}`);
@@ -540,6 +559,7 @@ export function generateDistPages(distDir = DIST_DIR) {
     seenTitles.add(checkTitle);
     seenDescriptions.add(checkDesc);
     seenCanonicals.add(checkCanonical);
+    seenDataPages.add(checkDataPage);
     seenH1s.add(checkH1);
   }
 

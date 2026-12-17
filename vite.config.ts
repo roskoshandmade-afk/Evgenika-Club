@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
 import { defineConfig, type Plugin } from 'vite';
+import { generateDistPages } from './scripts/generate-pages.mjs';
 
 const SUBPAGE_ROUTES = [
   'simferopol',
@@ -45,12 +46,15 @@ function multiPageSeoPlugin(): Plugin {
       }
       const distDir = path.resolve(__dirname, 'dist');
 
-      // Verify every static route HTML exists and has distinct SEO metadata
-      const expectedFiles: Array<{ file: string; canonical: string }> = [
-        { file: 'index.html', canonical: 'https://evgenika-club.ru/' },
+      // Generate and verify all 6 distinct static route HTML files in dist/
+      generateDistPages(distDir);
+
+      const expectedFiles: Array<{ file: string; canonical: string; pageId: string }> = [
+        { file: 'index.html', canonical: 'https://evgenika-club.ru/', pageId: 'home' },
         ...SUBPAGE_ROUTES.map((route) => ({
           file: `${route}/index.html`,
           canonical: `https://evgenika-club.ru/${route}/`,
+          pageId: route,
         })),
       ];
 
@@ -69,6 +73,9 @@ function multiPageSeoPlugin(): Plugin {
         }
         if (!html.includes(`<meta property="og:url" content="${entry.canonical}"`)) {
           throw new Error(`Multi-page build error: ${entry.file} missing og:url ${entry.canonical}`);
+        }
+        if (!html.includes(`data-page="${entry.pageId}"`)) {
+          throw new Error(`Multi-page build error: ${entry.file} missing data-page="${entry.pageId}"`);
         }
         const title = html.match(/<title>(.*?)<\/title>/)?.[1];
         const desc = html.match(/<meta name="description" content="(.*?)"/)?.[1];

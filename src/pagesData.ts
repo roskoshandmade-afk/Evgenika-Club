@@ -457,8 +457,8 @@ export const PAGES_DATA: Record<PageId, PageConfig> = {
 };
 
 export function resolvePageId(explicit?: string): PageId {
-  const valid: PageId[] = ['home', 'simferopol', 'sevastopol', 'yalta', 'vyezdnoy-somele', 'korporativ'];
-  if (explicit && valid.includes(explicit as PageId)) {
+  const validSubpages: PageId[] = ['simferopol', 'sevastopol', 'yalta', 'vyezdnoy-somele', 'korporativ'];
+  if (explicit && validSubpages.includes(explicit as PageId)) {
     return explicit as PageId;
   }
   const pathname = typeof window !== 'undefined' ? window.location.pathname.toLowerCase() : '/';
@@ -467,5 +467,5 @@ export function resolvePageId(explicit?: string): PageId {
   if (pathname.includes('yalta')) return 'yalta';
   if (pathname.includes('vyezdnoy-somele')) return 'vyezdnoy-somele';
   if (pathname.includes('korporativ')) return 'korporativ';
-  return 'home';
+  return explicit === 'home' ? 'home' : 'home';
 }
