@@ -506,6 +506,14 @@ export function generateDistPages(distDir = DIST_DIR) {
   const { headAssetTags, bodyScriptTags } = extractBuiltAssetTags(baseHtml);
   const ogImageUrl = findOgImageUrl(distDir);
 
+  for (const route of ROUTES) {
+    const html = renderRouteHtml(route, ogImageUrl, headAssetTags, bodyScriptTags);
+    const outPath = path.join(distDir, route.outFile);
+    fs.mkdirSync(path.dirname(outPath), { recursive: true });
+    fs.writeFileSync(outPath, html, 'utf8');
+  }
+
+  // Strict disk-read assertion pass across every generated HTML file in dist/
   const seenTitles = new Set();
   const seenDescriptions = new Set();
   const seenCanonicals = new Set();
@@ -513,37 +521,48 @@ export function generateDistPages(distDir = DIST_DIR) {
   const seenH1s = new Set();
 
   for (const route of ROUTES) {
-    const html = renderRouteHtml(route, ogImageUrl, headAssetTags, bodyScriptTags);
     const outPath = path.join(distDir, route.outFile);
-    fs.mkdirSync(path.dirname(outPath), { recursive: true });
-    fs.writeFileSync(outPath, html, 'utf8');
+    if (!fs.existsSync(outPath)) {
+      throw new Error(`ASSERTION FAILED: missing generated file on disk: ${outPath}`);
+    }
 
-    const checkTitle = html.match(/<title>(.*?)<\/title>/)?.[1];
-    const checkDesc = html.match(/<meta name="description" content="(.*?)"/)?.[1];
-    const checkCanonical = html.match(/<link rel="canonical" href="(.*?)"/)?.[1];
-    const checkOgUrl = html.match(/<meta property="og:url" content="(.*?)"/)?.[1];
-    const checkDataPage = html.match(/<div id="root" data-page="(.*?)"/)?.[1];
-    const checkH1 = html.match(/<h1>(.*?)<\/h1>/)?.[1];
+    const diskHtml = fs.readFileSync(outPath, 'utf8');
+    const checkTitle = diskHtml.match(/<title>(.*?)<\/title>/)?.[1];
+    const checkDesc = diskHtml.match(/<meta name="description" content="(.*?)"/)?.[1];
+    const checkOgTitle = diskHtml.match(/<meta property="og:title" content="(.*?)"/)?.[1];
+    const checkOgDesc = diskHtml.match(/<meta property="og:description" content="(.*?)"/)?.[1];
+    const checkOgUrl = diskHtml.match(/<meta property="og:url" content="(.*?)"/)?.[1];
+    const checkCanonical = diskHtml.match(/<link rel="canonical" href="(.*?)"/)?.[1];
+    const checkDataPage = diskHtml.match(/<div id="root" data-page="(.*?)"/)?.[1];
+    const checkH1 = diskHtml.match(/<h1>(.*?)<\/h1>/)?.[1];
 
     if (
       checkTitle !== route.title ||
       checkDesc !== route.description ||
-      checkCanonical !== route.canonicalUrl ||
+      checkOgTitle !== route.title ||
+      checkOgDesc !== route.description ||
       checkOgUrl !== route.canonicalUrl ||
+      checkCanonical !== route.canonicalUrl ||
       checkDataPage !== route.id ||
       checkH1 !== route.h1
     ) {
-      throw new Error(`Static HTML verification failed for ${route.outFile}`);
+      throw new Error(
+        `ASSERTION FAILED for ${route.outFile}: expected data-page="${route.id}" & canonical="${route.canonicalUrl}", got data-page="${checkDataPage}" & canonical="${checkCanonical}"`
+      );
     }
 
     if (route.id !== 'home') {
       if (
-        html.includes('data-page="home"') ||
-        html.includes(`<link rel="canonical" href="${SITE_ORIGIN}/"`) ||
-        html.includes(`<meta property="og:url" content="${SITE_ORIGIN}/"`)
+        diskHtml.includes('data-page="home"') ||
+        diskHtml.includes(`<link rel="canonical" href="${SITE_ORIGIN}/"`) ||
+        diskHtml.includes(`<meta property="og:url" content="${SITE_ORIGIN}/"`)
       ) {
-        throw new Error(`Homepage metadata leaked into subpage ${route.outFile}`);
+        throw new Error(`ASSERTION FAILED: homepage metadata leaked into subpage ${route.outFile}`);
       }
+    }
+
+    if (!/\/assets\/main-[^"]+\.css/i.test(diskHtml) || !/\/assets\/main-[^"]+\.js/i.test(diskHtml)) {
+      throw new Error(`ASSERTION FAILED: built /assets/main-*.css or /assets/main-*.js missing in ${route.outFile}`);
     }
 
     if (
@@ -553,7 +572,7 @@ export function generateDistPages(distDir = DIST_DIR) {
       seenDataPages.has(checkDataPage) ||
       seenH1s.has(checkH1)
     ) {
-      throw new Error(`Duplicate metadata detected on ${route.outFile}`);
+      throw new Error(`ASSERTION FAILED: duplicate metadata detected on ${route.outFile}`);
     }
 
     seenTitles.add(checkTitle);
@@ -568,5 +587,10 @@ export function generateDistPages(distDir = DIST_DIR) {
 
 const isCli = process.argv[1] && path.resolve(process.argv[1]) === __filename;
 if (isCli) {
-  generateDistPages();
+  try {
+    generateDistPages();
+  } catch (err) {
+    console.error(err instanceof Error ? err.message : String(err));
+    process.exit(1);
+  }
 }
