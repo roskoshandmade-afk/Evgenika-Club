@@ -44,13 +44,8 @@ function multiPageSeoPlugin(): Plugin {
         return;
       }
       const distDir = path.resolve(__dirname, 'dist');
-      const srcAssets = path.resolve(__dirname, 'src/assets');
-      const distAssets = path.resolve(distDir, 'src/assets');
-      if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
-        fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
-      }
 
-      // Verify every static route HTML exists and has its own canonical URL
+      // Verify every static route HTML exists and has distinct SEO metadata
       const expectedFiles: Array<{ file: string; canonical: string }> = [
         { file: 'index.html', canonical: 'https://evgenika-club.ru/' },
         ...SUBPAGE_ROUTES.map((route) => ({
@@ -58,6 +53,10 @@ function multiPageSeoPlugin(): Plugin {
           canonical: `https://evgenika-club.ru/${route}/`,
         })),
       ];
+
+      const seenTitles = new Set<string>();
+      const seenDescriptions = new Set<string>();
+      const seenH1s = new Set<string>();
 
       for (const entry of expectedFiles) {
         const fullPath = path.join(distDir, entry.file);
@@ -68,6 +67,24 @@ function multiPageSeoPlugin(): Plugin {
         if (!html.includes(`<link rel="canonical" href="${entry.canonical}"`)) {
           throw new Error(`Multi-page build error: ${entry.file} missing canonical ${entry.canonical}`);
         }
+        if (!html.includes(`<meta property="og:url" content="${entry.canonical}"`)) {
+          throw new Error(`Multi-page build error: ${entry.file} missing og:url ${entry.canonical}`);
+        }
+        const title = html.match(/<title>(.*?)<\/title>/)?.[1];
+        const desc = html.match(/<meta name="description" content="(.*?)"/)?.[1];
+        const h1 = html.match(/<h1>(.*?)<\/h1>/)?.[1];
+        if (!title || seenTitles.has(title)) {
+          throw new Error(`Multi-page build error: duplicate or missing title in ${entry.file}`);
+        }
+        if (!desc || seenDescriptions.has(desc)) {
+          throw new Error(`Multi-page build error: duplicate or missing description in ${entry.file}`);
+        }
+        if (!h1 || seenH1s.has(h1)) {
+          throw new Error(`Multi-page build error: duplicate or missing h1 in ${entry.file}`);
+        }
+        seenTitles.add(title);
+        seenDescriptions.add(desc);
+        seenH1s.add(h1);
       }
     },
   };
@@ -78,6 +95,8 @@ export default defineConfig(() => {
     base: '/',
     plugins: [react(), tailwindcss(), multiPageSeoPlugin()],
     build: {
+      outDir: 'dist',
+      emptyOutDir: true,
       rollupOptions: {
         input: {
           main: path.resolve(__dirname, 'index.html'),
