@@ -21,6 +21,9 @@ export interface LocalHighlight {
 export interface PageConfig {
   id: PageId;
   path: string;
+  canonicalUrl: string;
+  title: string;
+  description: string;
   navLabel: string;
   footerLabel: string;
   badge: string;
@@ -60,6 +63,10 @@ export const PAGES_DATA: Record<PageId, PageConfig> = {
   home: {
     id: 'home',
     path: '/',
+    canonicalUrl: 'https://evgenika-club.ru/',
+    title: 'Винное казино в Крыму: Симферополь, Ялта, Севастополь | Выездной сомелье',
+    description:
+      'Выездное винное казино в Крыму (3 000 ₽/гость), винная и слепая дегустация вин, винная церемония и выездной сомелье (2 500 ₽/гость) в Симферополе, Ялте и Севастополе на корпоратив 18+, день рождения и праздник.',
     navLabel: 'Главная',
     footerLabel: 'Винное казино в Крыму (Главная)',
     badge: 'Выездной винный клуб в Крыму • 18+',
@@ -126,10 +133,14 @@ export const PAGES_DATA: Record<PageId, PageConfig> = {
   simferopol: {
     id: 'simferopol',
     path: '/simferopol/',
+    canonicalUrl: 'https://evgenika-club.ru/simferopol/',
+    title: 'Винное казино и выездной сомелье в Симферополе | Evgenika Club',
+    description:
+      'Заказать винное казино (3 000 ₽/гость), выездную и слепую дегустацию вин или винную церемонию и выездного сомелье (2 500 ₽/гость) в Симферополе и Республике Крым на корпоратив, день рождения, девичник или юбилей 18+.',
     navLabel: 'Симферополь',
     footerLabel: 'Винное казино в Симферополе',
-    badge: 'Симферополь • Выездной винный клуб 18+',
-    h1: 'Винное казино и выездной сомелье в Симферополе',
+    badge: 'Симферополь и Республика Крым • 18+',
+    h1: 'Винное казино и выездной сомелье в Симферополе и Республике Крым',
     heroSubtitle:
       'Организуем винное казино, выездную и слепую дегустацию вин и винную церемонию в Симферополе — в ресторанах, офисах, лофтах и загородных домах. Профессиональный сомелье, бокалы, сукно и авторская подборка вин под ключ.',
     heroCaption: 'Симферополь и пригород — рестораны, офисы, лофты и частные площадки',
@@ -187,6 +198,10 @@ export const PAGES_DATA: Record<PageId, PageConfig> = {
   sevastopol: {
     id: 'sevastopol',
     path: '/sevastopol/',
+    canonicalUrl: 'https://evgenika-club.ru/sevastopol/',
+    title: 'Винное казино и дегустации в Севастополе | Evgenika Club',
+    description:
+      'Винное казино (3 000 ₽/гость), выездная и слепая дегустация вин, винная церемония и выездной сомелье (2 500 ₽/гость) в Севастополе и Балаклаве на корпоратив, день рождения, свадьбу и девичник 18+.',
     navLabel: 'Севастополь',
     footerLabel: 'Винное казино в Севастополе',
     badge: 'Севастополь и Балаклава • 18+',
@@ -248,6 +263,10 @@ export const PAGES_DATA: Record<PageId, PageConfig> = {
   yalta: {
     id: 'yalta',
     path: '/yalta/',
+    canonicalUrl: 'https://evgenika-club.ru/yalta/',
+    title: 'Винное казино и винная церемония в Ялте и на ЮБК | Evgenika Club',
+    description:
+      'Винное казино (3 000 ₽/гость), винная церемония, выездная и слепая дегустация вин и выездной сомелье (2 500 ₽/гость) в Ялте, Гурзуфе, Форосе и на ЮБК для свадеб, дней рождения, девичников и корпоративов 18+.',
     navLabel: 'Ялта и ЮБК',
     footerLabel: 'Винное казино в Ялте и на ЮБК',
     badge: 'Ялта и Южный берег Крыма • 18+',
@@ -309,6 +328,10 @@ export const PAGES_DATA: Record<PageId, PageConfig> = {
   'vyezdnoy-somele': {
     id: 'vyezdnoy-somele',
     path: '/vyezdnoy-somele/',
+    canonicalUrl: 'https://evgenika-club.ru/vyezdnoy-somele/',
+    title: 'Выездной сомелье и слепая дегустация вин в Крыму | Evgenika Club',
+    description:
+      'Выездной сомелье на корпоратив, день рождения, свадьбу или праздник и слепая дегустация вин на мероприятие в Крыму (2 500 ₽/гость), а также винное казино (3 000 ₽/гость) в Симферополе, Ялте и Севастополе.',
     navLabel: 'Выездной сомелье',
     footerLabel: 'Выездной сомелье и слепая дегустация',
     badge: 'Выездной сомелье в Крыму • 18+',
@@ -370,6 +393,10 @@ export const PAGES_DATA: Record<PageId, PageConfig> = {
   korporativ: {
     id: 'korporativ',
     path: '/korporativ/',
+    canonicalUrl: 'https://evgenika-club.ru/korporativ/',
+    title: 'Винное казино на новогодний корпоратив и праздник 18+ в Крыму | Evgenika Club',
+    description:
+      'Интерактив на новогодний корпоратив в ресторане или офисе и развлечения на корпоратив для взрослых 18+ в Крыму: винное казино (3 000 ₽/гость), дегустации и выездной сомелье (2 500 ₽/гость) в Симферополе, Ялте и Севастополе.',
     navLabel: 'Корпоратив 18+',
     footerLabel: 'Новогодний корпоратив 18+ в Крыму',
     badge: 'Корпоратив 18+ • Ресторан или офис',

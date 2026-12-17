@@ -46,7 +46,7 @@ const CONTACT_TELEGRAM_HANDLE = '@kulikovaevm';
 const CONTACT_TELEGRAM_URL = 'https://t.me/kulikovaevm';
 const CONTACT_PHONE_DISPLAY = '+7 930 815 42 30';
 const CONTACT_PHONE_HREF = 'tel:+79308154230';
-const CONTACT_MAX_URL = 'https://max.ru/';
+const CONTACT_MAX_URL = 'https://max.ru/u/f9LHodD0cOJbSeCWMcYwAVE3juM2yli8U3c5rUmU_lugCJzCYw0Ej_Vx2AE';
 
 // --- Programs Catalog (Exact 4 Programs & Pricing) ---
 export interface ProgramItem {
@@ -239,6 +239,24 @@ export default function App({ pageId = 'home' }: { pageId?: PageId }) {
     }
   });
   const [under18Blocked, setUnder18Blocked] = useState(false);
+
+  // Keep document metadata synced with resolved route
+  useEffect(() => {
+    document.title = page.title;
+    const setMeta = (selector: string, content: string) => {
+      const el = document.querySelector(selector);
+      if (el) el.setAttribute('content', content);
+    };
+    setMeta('meta[name="description"]', page.description);
+    setMeta('meta[property="og:title"]', page.title);
+    setMeta('meta[property="og:description"]', page.description);
+    setMeta('meta[property="og:url"]', page.canonicalUrl);
+    setMeta('meta[name="twitter:title"]', page.title);
+    setMeta('meta[name="twitter:description"]', page.description);
+    setMeta('meta[name="twitter:url"]', page.canonicalUrl);
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.setAttribute('href', page.canonicalUrl);
+  }, [page]);
 
   // Persist calculator draft to localStorage
   useEffect(() => {
